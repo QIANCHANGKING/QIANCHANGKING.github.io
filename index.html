@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>钱昌天 (Changtian Qian) | 自旋量子比特仿真 · 规则约束 AI 科研自动化</title>
   <meta name="description" content="钱昌天（Changtian Qian），首都师范大学物理系原子与分子物理硕士在读。研究聚焦强旋轨耦合自旋量子比特仿真（ORCA / PyCCE / QuTiP / ZEFOZ）与规则约束 AI4S 科研自动化工作流（QuantumChem AI v0.2.0）。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://qianchangking.github.io/" />
+  <meta property="og:title" content="钱昌天 (Changtian Qian) | 自旋量子比特仿真 · 规则约束 AI 科研自动化" />
+  <meta property="og:description" content="强旋轨耦合自旋量子比特与开放量子系统仿真（ORCA / PyCCE / QuTiP / ZEFOZ）× 规则约束多后端科研自动化平台（QuantumChem AI v0.2.0，CPC 在投）。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231D4ED8'/%3E%3Cstop offset='1' stop-color='%230F766E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='ui-monospace,SFMono-Regular,Menlo,monospace' font-size='13' font-weight='700' fill='%23fff'%3ECQ%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #F8FAFC;
@@ -816,9 +821,12 @@
       .kpi-grid { grid-template-columns: 1fr; }
     }
     @media print {
-      .topbar, .hero-actions, .seg-bar, .note-footer, .modal-backdrop { display: none !important; }
+      @page { margin: 12mm; }
+      .topbar, .hero-actions, .seg-bar, .note-footer, .modal-backdrop, .arch-hint-chip { display: none !important; }
       body { background: #fff; }
-      .card, .hero-card, .pub-card, .tl-item { box-shadow: none; break-inside: avoid; }
+      .container { padding: 0; gap: 28px; }
+      .sec-head { break-inside: avoid; page-break-inside: avoid; break-after: avoid; page-break-after: avoid; }
+      .card, .hero-card, .pub-card, .tl-item, .note-card, .bench-mini { box-shadow: none; break-inside: avoid; page-break-inside: avoid; }
     }
   </style>
 </head>
@@ -883,8 +891,8 @@
           <div class="kpi-label" data-i18n-html="kpi_2"><strong>100% 数值幻觉阻断</strong><br />AST 门禁 0/83 元素硬编码 · 142 单测</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-val amber">2,841 µs</div>
-          <div class="kpi-label" data-i18n-html="kpi_3"><strong>CPMG (N=128) T₂ 延寿</strong><br />1,906 核自旋浴 PyCCE 动力学解耦</div>
+          <div class="kpi-val amber">2.71 ms</div>
+          <div class="kpi-label" data-i18n-html="kpi_3"><strong>CPMG (N=128) T₂ 延寿</strong><br />THF 1,806 核浴 (n=0.80) · 气相 2.84 ms</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-val ink">2,048 dim</div>
@@ -957,8 +965,8 @@
           <p class="sec-sub" data-i18n="sec2_sub">MIT 开源 · 已投稿 Elsevier Computer Physics Communications (2026-12) · 点击切换视角与架构节点</p>
         </div>
         <div class="seg-bar" role="tablist" aria-label="Architecture view switcher">
-          <button type="button" class="seg-btn active" data-arch-mode="qc" data-i18n="arch_tab_qc">当前实现 · 量子化学 (CPC)</button>
-          <button type="button" class="seg-btn" data-arch-mode="exp" data-i18n="arch_tab_exp">架构抽象 · 自动化量子测量外环</button>
+          <button type="button" role="tab" aria-selected="true" class="seg-btn active" data-arch-mode="qc" data-i18n="arch_tab_qc">当前实现 · 量子化学 (CPC)</button>
+          <button type="button" role="tab" aria-selected="false" class="seg-btn" data-arch-mode="exp" data-i18n="arch_tab_exp">架构抽象 · 自动化量子测量外环</button>
         </div>
       </div>
 
@@ -966,7 +974,7 @@
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
             <strong id="archBanner" style="font-size:13.5px;color:var(--text);"></strong>
-            <span class="chip" data-i18n="arch_hint">点击下方任意阶段查看设计细节</span>
+            <span class="chip arch-hint-chip" data-i18n="arch_hint">点击下方任意阶段查看设计细节</span>
           </div>
           <div class="stage-grid" id="stageGrid"></div>
           <div id="archFooterNote" style="margin-top:12px;font-size:12px;color:var(--text-3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
@@ -997,8 +1005,8 @@
         </div>
         <div class="bench-mini">
           <div class="bench-mini-k" data-i18n="bm3_k">CROSS-BACKEND &amp; ANTI-HALLUCINATION</div>
-          <div class="bench-mini-v">0.00014 eV/atom · 40/40</div>
-          <div class="bench-mini-d" data-i18n="bm3_d">ORCA 6.1.1 (0.00162) 与开源 BSD-3 Psi4 (0.00014 eV/atom) 高精度对齐 Gaussian 16；中英规划 50/50，对抗违规拦截 30/30，幻觉数字阻断 40/40。</div>
+          <div class="bench-mini-v">≤ 0.00014 eV/atom · 40/40</div>
+          <div class="bench-mini-d" data-i18n="bm3_d">ORCA 6.1.1（MAE 0.00162）与开源 BSD-3 Psi4（|ΔE_b| ≤ 0.00014 eV/atom）高精度对齐 Gaussian 16；中英规划 50/50，对抗违规拦截 30/30，幻觉数字阻断 40/40。</div>
         </div>
       </div>
     </section>
@@ -1012,9 +1020,9 @@
           <p class="sec-sub" data-i18n="sec3_sub">按真实投稿与归档状态严谨列示，所有指标均对应可审计代码或单源真相数据（SSOT）</p>
         </div>
         <div class="seg-bar" role="tablist" aria-label="Filter publications">
-          <button type="button" class="seg-btn active" data-pub-filter="all" data-i18n="filter_all">全部 (5)</button>
-          <button type="button" class="seg-btn" data-pub-filter="spin" data-i18n="filter_spin">自旋与相对论物理 (4)</button>
-          <button type="button" class="seg-btn" data-pub-filter="ai4s" data-i18n="filter_ai4s">AI4S 与科研软件 (1)</button>
+          <button type="button" role="tab" aria-selected="true" class="seg-btn active" data-pub-filter="all" data-i18n="filter_all">全部 (5)</button>
+          <button type="button" role="tab" aria-selected="false" class="seg-btn" data-pub-filter="spin" data-i18n="filter_spin">自旋与相对论物理 (4)</button>
+          <button type="button" role="tab" aria-selected="false" class="seg-btn" data-pub-filter="ai4s" data-i18n="filter_ai4s">AI4S 与科研软件 (1)</button>
         </div>
       </div>
 
@@ -1042,14 +1050,14 @@
           <div class="pub-top">
             <div class="pub-badges">
               <span class="badge cobalt" data-i18n="pub2_status">Under Review · J. Phys. Chem. A (Transferred from JACS)</span>
-              <span class="badge" data-i18n="pub2_role">First &amp; Corresponding Author</span>
+              <span class="badge" data-i18n="pub2_role">First Author</span>
             </div>
             <span class="chip">DKH2 / DLU-X2C · EPRNMR</span>
           </div>
           <h3 class="pub-title">Topology- and Redox-Switchable Relativistic Magnetic Anisotropy and Superatomic Spin-Qubit Duplex Switching in Heavy-Lanthanide Gold Pentamers</h3>
           <div class="pub-authors"><strong>Changtian Qian</strong>, Yulei Shi</div>
           <p class="pub-desc" data-i18n="pub2_desc">
-            采用全电子 DKH2 / DLU-X2C SA-CASSCF/SC-NEVPT2 + SINGLE_ANISO 与 EPRNMR 建立重镧系 Ln@Au₅⁰/⁻（Tb–Yb）三区相对论耦合机制：揭示 open4 拓扑 2.3–8.3× 共价晶场增强（Er U_calc = 258.34 cm⁻¹，Dy 139.65 cm⁻¹）及 TmAu₅⁻ Kramers 保护势垒（312.00 cm⁻¹）；提出 4f 静默 Yb@Au₅ 笼中心 S=1/2 自旋比特（g_iso = 1.93242，10.82 eV 隔离能隙，|∂g/∂Q| ≤ 2.07×10⁻⁴ Å⁻¹，¹⁹⁷Au 超精细分辨及 689.0 → 508.5 nm 光磁双工读出）。
+            采用全电子 DKH2 / DLU-X2C SA-CASSCF/SC-NEVPT2 + SINGLE_ANISO 与全绘景变换（PictureChange 2）EPRNMR 建立重镧系 Ln@Au₅⁰/⁻（Tb–Yb）三区相对论耦合机制：揭示 open4 拓扑 2.3–8.3× 共价晶场增强（Er U_calc = 258.34 cm⁻¹，Dy 139.65 cm⁻¹）及 TmAu₅⁻ Kramers 保护势垒（312.00 cm⁻¹）；提出 4f 静默 Yb@Au₅ 笼中心 S=1/2 自旋比特（g_iso = 1.9345，流形分离 4.39 eV 隔离能隙，对称选律分辨 A″ 禁戒与面内 A₁ 模 |∂g/∂Q| = 0.048–0.123 Å⁻¹，¹⁹⁷Au 超精细分辨及 689.0 → 508.5 nm 光磁双工读出）。
           </p>
         </article>
 
@@ -1064,7 +1072,7 @@
           <h3 class="pub-title" data-i18n="pub3_title">Open Quantum System Spin-Dynamics Suite: PyCCE CPMG Decoherence, 2048-Dim ZEFOZ Clock Transitions &amp; QuTiP Nuclear Memory</h3>
           <div class="pub-authors"><strong>Changtian Qian</strong></div>
           <p class="pub-desc" data-i18n="pub3_desc">
-            自研开放量子系统与自旋动力学仿真流水线（含 500 文件 SHA-256 指纹校验与 30/30 pytest 回归测试）：完成 1,806–1,943 核自旋浴 PyCCE（CCE-2/3）CPMG 动力学解耦延寿（31.98 µs → 2,841.63 µs @ N=128，量化抗衡离子质子噪声拖累）、2,048 维/48 维球面 ZEFOZ 钟点跃迁搜索（最低曲率 0.00357 MHz/mT²）、Eckart PAF 自旋–声子 T₁（2 K 364.0 s / 4 K 25.42 s）及 QuTiP 4 K Lindblad 核存储保真度相图（50 ns 绝热抑制 39.0% EFG 重排泄漏，¹⁷³Yb @ 1 ms F = 0.9900）。
+            自研开放量子系统与自旋动力学仿真流水线（含 500 文件 SHA-256 指纹校验与 30/30 pytest 回归测试）：完成 1,806–1,943 核自旋浴 PyCCE（CCE-2/3）CPMG 动力学解耦延寿（THF 构型 34.90 → 2,705.86 µs @ N=128, n=0.80；气相达 2,841.63 µs 触及 n=0.30 下界；量化抗衡离子质子噪声拖累）、2,048 维/48 维球面 ZEFOZ 钟点跃迁搜索（主钟跃迁 602.45 MHz @ 62.64 mT，曲率 0.00357 MHz/mT²，最低曲率达 0.0012 MHz/mT²）、Eckart PAF 自旋–声子 T₁（2 K 364.0 s / 4 K 25.42 s）及 QuTiP 4 K Lindblad 核存储保真度相图（50 ns 绝热抑制 39.0% EFG 重排泄漏，¹⁷³Yb @ 1 ms F = 0.9900）。
           </p>
         </article>
 
@@ -1260,7 +1268,7 @@
         cta_pubs: "论文与仿真成果",
         kpi_1: "<strong>216 Slurm 作业</strong> / 168/169 完成<br />29 次自主容错修复 · 0 人工卡死",
         kpi_2: "<strong>100% 数值幻觉阻断</strong><br />AST 门禁 0/83 元素硬编码 · 142 单测",
-        kpi_3: "<strong>CPMG (N=128) T₂ 延寿</strong><br />1,906 核自旋浴 PyCCE 动力学解耦",
+        kpi_3: "<strong>CPMG (N=128) T₂ 延寿</strong><br />THF 1,806 核浴 (n=0.80) · 气相 2.84 ms",
         kpi_4: "<strong>ZEFOZ 抗噪钟点求解</strong><br />QuTiP 4 K 保真度 0.9900 @ 1 ms",
         sec1_eyebrow: "01 · Research & Engineering Pillars",
         sec1_title: "核心研究与工程方向",
@@ -1289,7 +1297,7 @@
         bm2_k: "INVARIANT GEOMETRY DEDUPLICATION",
         bm2_d: "12 池 1,849 对异构体（含 Oₕ Au₃₈）0 浪费作业；特征谱预筛提速 5.03×，11 标准池快于 pymatgen Genetic 24.22×，95 次真实合并 0 误合并。",
         bm3_k: "CROSS-BACKEND & ANTI-HALLUCINATION",
-        bm3_d: "ORCA 6.1.1 (0.00162) 与开源 BSD-3 Psi4 (0.00014 eV/atom) 高精度对齐 Gaussian 16；中英规划 50/50，对抗违规拦截 30/30，幻觉数字阻断 40/40。",
+        bm3_d: "ORCA 6.1.1（MAE 0.00162）与开源 BSD-3 Psi4（|ΔE_b| ≤ 0.00014 eV/atom）高精度对齐 Gaussian 16；中英规划 50/50，对抗违规拦截 30/30，幻觉数字阻断 40/40。",
         sec3_eyebrow: "03 · Publications, Manuscripts & Toolkits",
         sec3_title: "代表性论文、开源软件与仿真资产",
         sec3_sub: "按真实投稿与归档状态严谨列示，所有指标均对应可审计代码或单源真相数据（SSOT）",
@@ -1300,12 +1308,12 @@
         pub1_role: "Sole & Corresponding Author",
         pub1_desc: "提出声明式 YAML 规则引擎 + AST 静态零硬编码门禁（83 个 Python 文件 0 元素分支）、三阶段不变量异构体去重（距离特征谱 + Hoffman–Wielandt 门控，12 池 F₁ = 1.0000）、SQLite S0–S7 幂等状态机、Gaussian/ORCA/Psi4 多后端解耦及单位感知数值防幻觉校验器（40/40 阻断）。完成 216 个 Slurm 作业 99.41% 无人值守收敛与 142 项离线单测。",
         pub2_status: "Under Review · J. Phys. Chem. A (Transferred from JACS)",
-        pub2_role: "First & Corresponding Author",
-        pub2_desc: "采用全电子 DKH2 / DLU-X2C SA-CASSCF/SC-NEVPT2 + SINGLE_ANISO 与 EPRNMR 建立重镧系 Ln@Au₅⁰/⁻（Tb–Yb）三区相对论耦合机制：揭示 open4 拓扑 2.3–8.3× 共价晶场增强（Er U_calc = 258.34 cm⁻¹，Dy 139.65 cm⁻¹）及 TmAu₅⁻ Kramers 保护势垒（312.00 cm⁻¹）；提出 4f 静默 Yb@Au₅ 笼中心 S=1/2 自旋比特（g_iso = 1.93242，10.82 eV 隔离能隙，|∂g/∂Q| ≤ 2.07×10⁻⁴ Å⁻¹，¹⁹⁷Au 超精细分辨及 689.0 → 508.5 nm 光磁双工读出）。",
+        pub2_role: "First Author",
+        pub2_desc: "采用全电子 DKH2 / DLU-X2C SA-CASSCF/SC-NEVPT2 + SINGLE_ANISO 与全绘景变换（PictureChange 2）EPRNMR 建立重镧系 Ln@Au₅⁰/⁻（Tb–Yb）三区相对论耦合机制：揭示 open4 拓扑 2.3–8.3× 共价晶场增强（Er U_calc = 258.34 cm⁻¹，Dy 139.65 cm⁻¹）及 TmAu₅⁻ Kramers 保护势垒（312.00 cm⁻¹）；提出 4f 静默 Yb@Au₅ 笼中心 S=1/2 自旋比特（g_iso = 1.9345，流形分离 4.39 eV 隔离能隙，对称选律分辨 A″ 禁戒与面内 A₁ 模 |∂g/∂Q| = 0.048–0.123 Å⁻¹，¹⁹⁷Au 超精细分辨及 689.0 → 508.5 nm 光磁双工读出）。",
         pub3_status: "Archived Simulation Toolkit & SSOT Dataset (Dec 2026)",
         pub3_role: "Sole Developer & Researcher",
         pub3_title: "Open Quantum System Spin-Dynamics Suite: PyCCE CPMG Decoherence, 2048-Dim ZEFOZ Clock Transitions & QuTiP Nuclear Memory",
-        pub3_desc: "自研开放量子系统与自旋动力学仿真流水线（含 500 文件 SHA-256 指纹校验与 30/30 pytest 回归测试）：完成 1,806–1,943 核自旋浴 PyCCE（CCE-2/3）CPMG 动力学解耦延寿（31.98 µs → 2,841.63 µs @ N=128，量化抗衡离子质子噪声拖累）、2,048 维/48 维球面 ZEFOZ 钟点跃迁搜索（最低曲率 0.00357 MHz/mT²）、Eckart PAF 自旋–声子 T₁（2 K 364.0 s / 4 K 25.42 s）及 QuTiP 4 K Lindblad 核存储保真度相图（50 ns 绝热抑制 39.0% EFG 重排泄漏，¹⁷³Yb @ 1 ms F = 0.9900）。",
+        pub3_desc: "自研开放量子系统与自旋动力学仿真流水线（含 500 文件 SHA-256 指纹校验与 30/30 pytest 回归测试）：完成 1,806–1,943 核自旋浴 PyCCE（CCE-2/3）CPMG 动力学解耦延寿（THF 构型 34.90 → 2,705.86 µs @ N=128, n=0.80；气相达 2,841.63 µs 触及 n=0.30 下界；量化抗衡离子质子噪声拖累）、2,048 维/48 维球面 ZEFOZ 钟点跃迁搜索（主钟跃迁 602.45 MHz @ 62.64 mT，曲率 0.00357 MHz/mT²，最低曲率达 0.0012 MHz/mT²）、Eckart PAF 自旋–声子 T₁（2 K 364.0 s / 4 K 25.42 s）及 QuTiP 4 K Lindblad 核存储保真度相图（50 ns 绝热抑制 39.0% EFG 重排泄漏，¹⁷³Yb @ 1 ms F = 0.9900）。",
         pub4_status: "Manuscript Ready for Submission · Target Angew. Chem. Int. Ed.",
         pub4_role: "Sole First Author",
         pub4_desc: "基于标量相对论 PBE0-D3(BJ)/def2-TZVP 完成 41 个经频率与波函数稳定性双重核验的驻点与 10 个规范基态，整合 2D/3D SAMO 投影、多维电荷互证、五泛函基准及全覆盖 TD-DFT（N_states = 80–180）。",
@@ -1354,7 +1362,7 @@
         cta_pubs: "Publications & Toolkits",
         kpi_1: "<strong>216 Slurm Jobs</strong> / 168/169 Done<br />29 Autonomous Recoveries · 0 Stalls",
         kpi_2: "<strong>100% Hallucination Blocking</strong><br />0/83 Hardcoded Elements · 142 Tests",
-        kpi_3: "<strong>CPMG (N=128) T₂ Extension</strong><br />1,906-Spin Nuclear Bath PyCCE DD",
+        kpi_3: "<strong>CPMG (N=128) T₂ Extension</strong><br />1,806-Spin THF Bath (n=0.80) · Gas 2.84 ms",
         kpi_4: "<strong>ZEFOZ Clock Transitions</strong><br />QuTiP 4 K Fidelity 0.9900 @ 1 ms",
         sec1_eyebrow: "01 · Research & Engineering Pillars",
         sec1_title: "Core Research & Engineering Pillars",
@@ -1381,9 +1389,9 @@
         bm1_k: "CLUSTER THROUGHPUT & RECOVERY",
         bm1_d: "168/169 completed across 8 clusters (216 Slurm jobs), 29 autonomous recoveries, 0 manual stalls; gas-phase PES VDE MAE 0.2109 eV, ADE 0.1895 eV; sole failure cleanly halted on an excited saddle point.",
         bm2_k: "INVARIANT GEOMETRY DEDUPLICATION",
-        bm2_d: "F1 = 1.0000 with 0 wasted DFT jobs across 12 pools (1,849 isomer pairs incl. Oh Au38); 5.03x eigenspectrum pre-screen speedup, 24.22x faster than pymatgen Genetic on 11 standard pools, 0/95 false merges.",
+        bm2_d: "F₁ = 1.0000 with 0 wasted DFT jobs across 12 pools (1,849 isomer pairs incl. Oₕ Au₃₈); 5.03× eigenspectrum pre-screen speedup, 24.22× faster than pymatgen Genetic on 11 standard pools, 0/95 false merges.",
         bm3_k: "CROSS-BACKEND & ANTI-HALLUCINATION",
-        bm3_d: "Cross-solver binding-energy MAE 0.00162 eV/atom (ORCA 6.1.1) and 0.00014 eV/atom (BSD-3 Psi4) vs Gaussian 16; 50/50 bilingual planning, 30/30 adversarial rejection, 40/40 hallucination blocking.",
+        bm3_d: "Cross-solver binding-energy agreement within MAE 0.00162 eV/atom (ORCA 6.1.1) and |ΔE_b| ≤ 0.00014 eV/atom (BSD-3 Psi4) vs. Gaussian 16; 50/50 bilingual planning, 30/30 adversarial rejection, 40/40 hallucination blocking.",
         sec3_eyebrow: "03 · Publications, Manuscripts & Toolkits",
         sec3_title: "Selected Manuscripts, Software & Simulation Assets",
         sec3_sub: "Reported strictly by current submission or archive status, backed by auditable code and SSOT data",
@@ -1392,20 +1400,20 @@
         filter_ai4s: "AI4S & Scientific Software (1)",
         pub1_status: "Submitted · Computer Physics Communications (Dec 2026)",
         pub1_role: "Sole & Corresponding Author",
-        pub1_desc: "Introduces a declarative YAML rule engine with AST zero-hardcoding gates (0 element branches across 83 Python files), 3-stage invariant deduplication (distance eigenspectra + Hoffman–Wielandt fallback, F1 = 1.0000 across 12 pools), SQLite S0–S7 idempotent FSM, Gaussian/ORCA/Psi4 plugin decoupling, and unit-aware numerical grounding (40/40 blocking). Verified over 216 Slurm jobs (99.41% completion) and 142 offline tests.",
+        pub1_desc: "Introduces a declarative YAML rule engine with AST zero-hardcoding gates (0 element branches across 83 Python files), 3-stage invariant deduplication (distance eigenspectra + Hoffman–Wielandt fallback, F₁ = 1.0000 across 12 pools), SQLite S0–S7 idempotent FSM, Gaussian/ORCA/Psi4 plugin decoupling, and unit-aware numerical grounding (40/40 blocking). Verified over 216 Slurm jobs (99.41% completion) and 142 offline tests.",
         pub2_status: "Under Review · J. Phys. Chem. A (Transferred from JACS)",
-        pub2_role: "First & Corresponding Author",
-        pub2_desc: "Uses all-electron DKH2 / DLU-X2C SA-CASSCF/SC-NEVPT2 + SINGLE_ANISO and EPRNMR across heavy-lanthanide Ln@Au5(0/-) (Tb–Yb): demonstrates 2.3–8.3x covalent crystal-field amplification in open4 over bent3 rings (Er U_calc = 258.34 cm-1, Dy 139.65 cm-1), Kramers-protected TmAu5- (312.00 cm-1), and a 4f-silent Yb@Au5 S=1/2 spin qubit (g_iso = 1.93242, 10.82 eV gap, |dg/dQ| <= 2.07e-4 A-1, resolved 197Au hyperfine couplings, 689.0 -> 508.5 nm duplex readout).",
+        pub2_role: "First Author",
+        pub2_desc: "Uses all-electron DKH2 / DLU-X2C SA-CASSCF/SC-NEVPT2 + SINGLE_ANISO and full PictureChange-2 EPRNMR across heavy-lanthanide Ln@Au₅⁰/⁻ (Tb–Yb): demonstrates 2.3–8.3× covalent crystal-field amplification in open4 over bent3 rings (Er U_calc = 258.34 cm⁻¹, Dy 139.65 cm⁻¹), Kramers-protected TmAu₅⁻ (312.00 cm⁻¹), and a 4f-silent Yb@Au₅ S=1/2 spin qubit (g_iso = 1.9345, 4.39 eV manifold-separated 4f gap, symmetry-resolved A″-forbidden vs. in-plane A₁ |∂g/∂Q| = 0.048–0.123 Å⁻¹, resolved ¹⁹⁷Au hyperfine couplings, and 689.0 → 508.5 nm duplex readout).",
         pub3_status: "Archived Simulation Toolkit & SSOT Dataset (Dec 2026)",
         pub3_role: "Sole Developer & Researcher",
         pub3_title: "Open Quantum System Spin-Dynamics Suite: PyCCE CPMG Decoherence, 2048-Dim ZEFOZ Clock Transitions & QuTiP Nuclear Memory",
-        pub3_desc: "Self-contained open-quantum-system simulation suite (500-file SHA-256 registry, 30/30 pytest): 1,806–1,943-spin nuclear-bath PyCCE (CCE-2/3) CPMG scaling (31.98 us -> 2,841.63 us at N=128, quantifying counterion proton noise), 2,048-dim / 48-dim spherical ZEFOZ clock-transition search (min curvature 0.00357 MHz/mT^2), Eckart PAF spin–phonon T1 (364.0 s at 2 K, 25.42 s at 4 K), and QuTiP 4 K Lindblad nuclear memory phase diagrams (50 ns adiabatic ramp eliminates 39.0% EFG leakage; 173Yb F = 0.9900 at 1 ms).",
+        pub3_desc: "Self-contained open-quantum-system simulation suite (500-file SHA-256 registry, 30/30 pytest): 1,806–1,943-spin nuclear-bath PyCCE (CCE-2/3) CPMG scaling (THF 34.90 → 2,705.86 µs at N=128, n=0.80; gas phase 2,841.63 µs at n=0.30 fit bound; quantifying counterion proton noise), 2,048-dim / 48-dim spherical ZEFOZ clock-transition search (strongest-dipole clock at 602.45 MHz / 62.64 mT, curvature 0.00357 MHz/mT², min curvature 0.0012 MHz/mT²), Eckart PAF spin–phonon T₁ (364.0 s at 2 K, 25.42 s at 4 K), and QuTiP 4 K Lindblad nuclear memory phase diagrams (50 ns adiabatic ramp eliminates 39.0% EFG leakage; ¹⁷³Yb F = 0.9900 at 1 ms).",
         pub4_status: "Manuscript Ready for Submission · Target Angew. Chem. Int. Ed.",
         pub4_role: "Sole First Author",
         pub4_desc: "Scalar-relativistic PBE0-D3(BJ)/def2-TZVP benchmark covering 41 frequency- and stability-verified stationary points and 10 canonical ground states, integrating 2D/3D SAMO projections, multi-scheme charge cross-checks, and TD-DFT (N_states = 80–180).",
         pub5_status: "Manuscript Ready for Submission · Target Angew. Chem. Int. Ed.",
         pub5_role: "Second Author",
-        pub5_desc: "Characterizes electronic structural rigidity and localized-4f / delocalized-shell decoupling limits across light-to-mid lanthanide La–Gd@Au5 superatoms.",
+        pub5_desc: "Characterizes electronic structural rigidity and localized-4f / delocalized-shell decoupling limits across light-to-mid lanthanide La–Gd@Au₅ superatoms.",
         sec4_eyebrow: "04 · Technical Notes",
         sec4_title: "Engineering & Physics Notes",
         sec4_sub: "Design trade-offs and numerical caveats from building rule-governed AI4S tools and open-quantum-system simulations",
@@ -1527,7 +1535,7 @@
             {
               step: "STAGE 05 · RECOVERY",
               name: "Auto-Recovery & Dedup",
-              sub: "29 Recoveries · 5.03x Speedup",
+              sub: "29 Recoveries · 5.03× Speedup",
               desc: "Combines Custodian recovery ladders with 3-stage invariant geometry deduplication (distance eigenspectra + Hoffman–Wielandt fallback), cleanly halting genuine physical saddle points (fail-safe).",
               chips: ["Custodian", "cluster_rmsd", "Fail-Safe Escalation"],
               kv: [["Job Completion", "168 / 169 (99.41%)"], ["False Merges", "0 / 95"]]
@@ -1603,7 +1611,7 @@
             {
               step: "STAGE 01 · INTENT",
               name: "Typed Experiment Recipes",
-              sub: "Intent -> Safe Pulse Plan",
+              sub: "Intent → Safe Pulse Plan",
               desc: "Compiles high-level measurement requests (charge stability maps, Rabi, CPMG-32) into typed schemas, rejecting unsafe gate voltages, ramp rates, or duty cycles before hardware dispatch.",
               chips: ["MeasureRequest", "PulsePlan", "SafeBoundsCheck"],
               kv: [["Safety Goal", "0 Out-of-Bound Writes"], ["Reused Core", "pydantic-ai + Guards"]]
@@ -1619,7 +1627,7 @@
             {
               step: "STAGE 03 · SWEEP FSM",
               name: "Resumable Sweep FSM",
-              sub: "Tune -> Measure -> Archive",
+              sub: "Tune → Measure → Archive",
               desc: "Orchestrates overnight tuning and characterization sweeps with SQLite checkpoints and metadata hashes so communication glitches resume cleanly without data loss.",
               chips: ["SweepStore (SQLite)", "Checkpoint", "Metadata Hash"],
               kv: [["Overnight Runs", "Resumable"], ["Provenance", "Full Audit Trail"]]
@@ -1643,9 +1651,9 @@
             {
               step: "STAGE 06 · FIT GUARD",
               name: "Fit-Report Grounding",
-              sub: "T1 / T2 / g / Fidelity Lock",
-              desc: "Verifies every number in automated daily logs and fit summaries against source HDF5/JSON fit arrays with unit conversion equivalence (us/ms, MHz/GHz), blocking hallucinated error bars.",
-              chips: ["fit_validator", "us<->ms / MHz<->GHz", "HDF5 Provenance"],
+              sub: "T₁ / T₂ / g / Fidelity Lock",
+              desc: "Verifies every number in automated daily logs and fit summaries against source HDF5/JSON fit arrays with unit conversion equivalence (µs↔ms, MHz↔GHz), blocking hallucinated error bars.",
+              chips: ["fit_validator", "µs↔ms / MHz↔GHz", "HDF5 Provenance"],
               kv: [["Trust Model", "100% Source-Bound"], ["Verification", "Key + Tol Checks"]]
             }
           ]
@@ -1688,10 +1696,10 @@
           title: "开放量子系统自旋仿真笔记：g-张量提取、PyCCE 动力学解耦与 QuTiP 保真度",
           html: `
             <p>在强自旋–轨道耦合体系中，将第一性原理电子结构“翻译”为量子信息可用的有效自旋哈密顿量与开放量子系统动力学，需要跨过三个数值关口：</p>
-            <h4>1. 全电子相对论参数提取与基组收敛</h4>
-            <p>对于含重元素体系，标量相对论与全电子 <code>DKH2 / DLU-X2C (PictureChange 2)</code> 对 <em>g</em>-张量、超精细耦合 <code>A</code> 与核电四极张量 <code>EFG</code> 至关重要。我们在 <code>Yb@Au5</code> 中用无 4f 对照 <code>Ba@Au5</code> 交叉验证 <code>g_iso</code>（1.9306 vs 1.9308 @ x2c-QZVPall），从头算证实离域壳层自旋与 4f 态解耦，并量化了基组升至 QZ 对 EFG 达 22%–37% 的修正。</p>
+            <h4>1. 全电子相对论参数提取、绘景变换与对称选律</h4>
+            <p>对于含重元素体系，标量相对论与全电子 <code>DKH2 / DLU-X2C (PictureChange 2)</code> 对 <em>g</em>-张量、超精细耦合 <code>A</code> 与核电四极张量 <code>EFG</code> 至关重要。我们在 <code>Yb@Au5</code> 中用无 4f 对照 <code>Ba@Au5</code> 交叉验证 <code>g_iso</code>（1.9306 vs 1.9308 @ x2c-QZVPall），证实全绘景变换对 <code>|A_iso|</code> 存在 20%–35% 修正、QZ 基组对 EFG 存在 22%–37% 修正；同时在自旋–声子导数中严格区分 <code>σ_h</code> 对称禁戒的面外 <code>A″</code> 模（仅余网格底噪）与对称允许的面内 <code>A₁</code> 模（<code>|∂g/∂Q| = 0.048–0.123 Å⁻¹</code>）。</p>
             <h4>2. PyCCE 千核自旋浴 CPMG 拟合中的数值细节</h4>
-            <p>在 350 mT、1,806–1,943 个核自旋浴的 <code>PyCCE</code>（CCE-2/3）仿真中，CPMG 序列将 <em>T</em><sub>2</sub> 从约 32 µs 延寿至 2.84 ms（<em>N</em>=128），而引入含质子抗衡离子 <code>NBu4+</code> 后退相干时间骤降一个量级。值得特别注意的是：若在特定脉冲间隔下衰减曲线出现核自旋调制，固定边界拉伸指数 <code>exp[-(t/T2)^n]</code> 的拟合参数 <em>n</em> 可能触及下界（如 0.30）引发局部 <em>T</em><sub>2</sub> 波动——因此必须同步监控原始相干包络 <em>L</em>(<em>t</em>) 而非盲信单一拟合标量。</p>
+            <p>在 350 mT、1,806–1,943 个核自旋浴的 <code>PyCCE</code>（CCE-2/3）仿真中，CPMG 序列将 THF 构型 <em>T</em><sub>2</sub> 从 34.90 µs 延寿至 2.71 ms（<em>N</em>=128，内部拟合 <em>n</em>=0.80；气相构型达 2.84 ms），而引入含质子抗衡离子 <code>NBu4+</code> 后退相干时间骤降一个量级。值得特别注意的是：若在特定脉冲间隔下衰减曲线出现核自旋调制，固定边界拉伸指数 <code>exp[-(t/T2)^n]</code> 的拟合参数 <em>n</em> 可能触及下界（如气相 <em>N</em>=16 与 <em>N</em>=128 均触及 0.30）引发局部 <em>T</em><sub>2</sub> 波动——因此必须同步监控原始相干包络 <em>L</em>(<em>t</em>) 并交叉比对无边界碰撞构型，而非盲信单一拟合标量。</p>
             <h4>3. 氧化还原 EFG 重排泄漏与 QuTiP 绝热控制</h4>
             <p>利用 <code>QuTiP</code> Lindblad 主方程模拟 4 K 核自旋存储时，超快 20 ps 光学切换因电四极主轴重排在 <code>197Au</code> 通道引入 39.0% 态泄漏；改用 50 ns 绝热栅极后泄漏降至 0，<code>173Yb</code> 通道在 1 ms 存储后保真度仍保持 0.9900。这一框架与 2,048 维 <code>ZEFOZ</code> 钟点搜索结合，可自然扩展至半导体量子点中的 1/f 电荷噪声与含噪动力学解耦仿真。</p>
           `
@@ -1701,10 +1709,10 @@
           title: "Notes on Open-Quantum-System Spin Simulation: g-Tensors, PyCCE CPMG & QuTiP Fidelity",
           html: `
             <p>Translating ab initio electronic structure in strong-SOC systems into actionable spin-qubit control and decoherence metrics requires care across three numerical interfaces:</p>
-            <h4>1. All-Electron Relativistic Parameters &amp; Basis Convergence</h4>
-            <p>All-electron <code>DKH2 / DLU-X2C (PictureChange 2)</code> calculations are essential for reliable <em>g</em>-tensors, hyperfine couplings <code>A</code>, and nuclear quadrupole tensors <code>EFG</code>. Benchmarking <code>Yb@Au5</code> against 4f-free <code>Ba@Au5</code> (<code>g_iso</code> 1.9306 vs 1.9308 at x2c-QZVPall) directly confirms 4f silence, while QZ upgrades reveal 22%–37% EFG corrections.</p>
+            <h4>1. All-Electron Relativistic Parameters, Picture-Change &amp; Symmetry Selection</h4>
+            <p>All-electron <code>DKH2 / DLU-X2C (PictureChange 2)</code> calculations are essential for reliable <em>g</em>-tensors, hyperfine couplings <code>A</code>, and nuclear quadrupole tensors <code>EFG</code>. Benchmarking <code>Yb@Au5</code> against 4f-free <code>Ba@Au5</code> (<code>g_iso</code> 1.9306 vs. 1.9308 at x2c-QZVPall) directly confirms 4f silence, while full PictureChange-2 shifts <code>|A_iso|</code> by 20%–35% and QZ upgrades shift EFG by 22%–37%. For spin–phonon slopes, separating <code>σ_h</code>-forbidden out-of-plane <code>A″</code> modes (grid floor) from symmetry-allowed in-plane <code>A₁</code> modes (<code>|∂g/∂Q| = 0.048–0.123 Å⁻¹</code>) prevents spurious conclusions.</p>
             <h4>2. Numerical Caveats in PyCCE CPMG Stretched-Exponential Fits</h4>
-            <p>Across 1,806–1,943 bath spins at 350 mT, <code>PyCCE</code> (CCE-2/3) CPMG extends <em>T</em><sub>2</sub> from ~32 us to 2.84 ms at <em>N</em>=128, whereas adding proton-rich <code>NBu4+</code> counterions degrades <em>T</em><sub>2</sub> by an order of magnitude. When nuclear modulation appears at intermediate <em>N</em>, bounded stretched-exponential fits <code>exp[-(t/T2)^n]</code> can hit the lower bound (<em>n</em> = 0.30), making raw coherence-envelope inspection essential alongside scalar <em>T</em><sub>2</sub> extraction.</p>
+            <p>Across 1,806–1,943 bath spins at 350 mT, <code>PyCCE</code> (CCE-2/3) CPMG extends THF-solvated <em>T</em><sub>2</sub> from 34.90 µs to 2.71 ms at <em>N</em>=128 (clean interior fit <em>n</em> = 0.80; gas phase reaches 2.84 ms), whereas adding proton-rich <code>NBu4+</code> counterions degrades <em>T</em><sub>2</sub> by an order of magnitude. When nuclear modulation appears, bounded stretched-exponential fits <code>exp[-(t/T₂)^n]</code> can hit the lower bound (<em>n</em> = 0.30 at both <em>N</em>=16 and <em>N</em>=128 in gas phase), making raw coherence-envelope inspection and cross-configuration checks essential alongside scalar <em>T</em><sub>2</sub> extraction.</p>
             <h4>3. QuTiP Adiabatic Suppression of EFG-Realignment Leakage</h4>
             <p>In 4 K <code>QuTiP</code> Lindblad simulations, ultrafast 20 ps optical switching incurs 39.0% quadrupole-realignment leakage on <code>197Au</code>, while a 50 ns adiabatic ramp eliminates leakage and preserves <code>F = 0.9900</code> at 1 ms on <code>173Yb</code>. Paired with 2,048-dim <code>ZEFOZ</code> searches, the same numerical machinery extends readily to semiclassical 1/f charge-noise and noisy-DD modeling in semiconductor quantum dots.</p>
           `
@@ -1798,6 +1806,7 @@
           const isCur = b === btn;
           b.classList.toggle("active", isCur);
           b.classList.toggle("teal", isCur && archMode === "exp");
+          b.setAttribute("aria-selected", String(isCur));
         });
         renderArch();
       });
@@ -1806,7 +1815,11 @@
     document.querySelectorAll("[data-pub-filter]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const filter = btn.getAttribute("data-pub-filter");
-        document.querySelectorAll("[data-pub-filter]").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll("[data-pub-filter]").forEach((b) => {
+          const isCur = b === btn;
+          b.classList.toggle("active", isCur);
+          b.setAttribute("aria-selected", String(isCur));
+        });
         document.querySelectorAll("#pubList .pub-card").forEach((card) => {
           const match = filter === "all" || card.getAttribute("data-cat") === filter;
           card.classList.toggle("hidden", !match);
@@ -1820,11 +1833,13 @@
       lastTriggerEl = triggerEl || null;
       renderModal(noteId);
       noteModal.classList.add("open");
+      document.body.style.overflow = "hidden";
       document.getElementById("modalClose").focus();
     }
     function closeModal() {
       activeNoteId = null;
       noteModal.classList.remove("open");
+      document.body.style.overflow = "";
       if (lastTriggerEl) lastTriggerEl.focus();
     }
     document.querySelectorAll(".note-open-btn").forEach((btn) => {
