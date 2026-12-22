@@ -3,737 +3,399 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>钱昌天 (Changtian Qian) | 自旋量子比特仿真 · 规则约束 AI 科研自动化</title>
-  <meta name="description" content="钱昌天（Changtian Qian），首都师范大学物理系原子与分子物理硕士在读。研究聚焦强旋轨耦合自旋量子比特仿真（ORCA / PyCCE / QuTiP / ZEFOZ）与规则约束 AI4S 科研自动化工作流（QuantumChem AI v0.2.0）。" />
+  <title>钱昌天 (Changtian Qian) | 首都师范大学物理系</title>
+  <meta name="description" content="钱昌天（Changtian Qian），首都师范大学物理系原子与分子物理硕士在读。主要研究强旋轨耦合稀土团簇的相对论电子结构与分子磁性，以及原子团簇自动化第一性原理计算程序 QuantumChem AI。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://qianchangking.github.io/" />
-  <meta property="og:title" content="钱昌天 (Changtian Qian) | 自旋量子比特仿真 · 规则约束 AI 科研自动化" />
-  <meta property="og:description" content="强旋轨耦合自旋量子比特与开放量子系统仿真（ORCA / PyCCE / QuTiP / ZEFOZ）× 规则约束多后端科研自动化平台（QuantumChem AI v0.2.0，CPC 在投）。" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231D4ED8'/%3E%3Cstop offset='1' stop-color='%230F766E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='ui-monospace,SFMono-Regular,Menlo,monospace' font-size='13' font-weight='700' fill='%23fff'%3ECQ%3C/text%3E%3C/svg%3E" />
+  <meta property="og:title" content="钱昌天 (Changtian Qian) | 首都师范大学物理系" />
+  <meta property="og:description" content="强旋轨耦合稀土团簇相对论磁性计算（ORCA 6.1.1）与原子团簇自动化第一性原理计算程序（QuantumChem AI v0.2.0）。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231E3A5F'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='600' fill='%23FFFFFF'%3ECQ%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #F8FAFC;
+      --bg: #FAFAFA;
       --surface: #FFFFFF;
-      --surface-subtle: #F1F5F9;
-      --border: #E2E8F0;
-      --border-strong: #CBD5E1;
-      --text: #0F172A;
-      --text-2: #475569;
-      --text-3: #64748B;
-      --cobalt: #1D4ED8;
-      --cobalt-soft: #EFF6FF;
-      --cobalt-border: #BFDBFE;
-      --teal: #0F766E;
-      --teal-soft: #F0FDFA;
-      --teal-border: #99F6E4;
-      --amber: #B45309;
-      --amber-soft: #FFFBEB;
-      --amber-border: #FDE68A;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
-      --shadow-lg: 0 20px 48px rgba(15, 23, 42, 0.14);
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --nav-h: 60px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --ink: #18181B;
+      --ink-2: #52525B;
+      --muted: #71717A;
+      --rule: #E4E4E7;
+      --rule-strong: #A1A1AA;
+      --navy: #1E3A5F;
+      --navy-soft: #F1F5F9;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif;
       --font-mono: "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 20px); }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
     body {
-      font-family: var(--font-sans);
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.7;
+      font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
       overflow-x: hidden;
     }
-    a { color: var(--cobalt); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+
+    sub, sup {
+      font-size: 0.72em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+    }
+    sup { top: -0.42em; }
+    sub { bottom: -0.22em; }
+
+    a {
+      color: var(--navy);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
     code {
       font-family: var(--font-mono);
-      font-size: 0.88em;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      padding: 1px 5px;
-      border-radius: 5px;
-      color: var(--text);
+      font-size: 0.9em;
+      color: var(--ink);
     }
+
+    strong { font-weight: 600; color: var(--ink); }
+    .nowrap { white-space: nowrap; }
+
     :focus-visible {
-      outline: 2px solid var(--cobalt);
+      outline: 2px solid var(--navy);
       outline-offset: 2px;
     }
 
-    /* Navigation */
+    /* Topbar */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 100;
-      height: var(--nav-h);
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: saturate(180%) blur(14px);
-      -webkit-backdrop-filter: saturate(180%) blur(14px);
-      border-bottom: 1px solid var(--border);
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
     }
+
     .nav-inner {
-      max-width: 1080px;
-      height: 100%;
+      max-width: 900px;
       margin: 0 auto;
       padding: 0 24px;
+      height: 54px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
     }
+
     .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--text);
-      font-weight: 700;
-      font-size: 15px;
-      letter-spacing: -0.01em;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
       white-space: nowrap;
-      text-decoration: none;
+      letter-spacing: -0.01em;
     }
-    .brand:hover { text-decoration: none; color: var(--cobalt); }
-    .brand-mark {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-      background: linear-gradient(135deg, var(--cobalt), var(--teal));
-      color: #fff;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
+    .brand:hover { text-decoration: none; color: var(--navy); }
+
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
+      gap: 20px;
     }
     .nav-links a {
-      color: var(--text-2);
       font-size: 13.5px;
-      font-weight: 500;
-      text-decoration: none;
-      transition: color 0.15s ease;
+      color: var(--ink-2);
       white-space: nowrap;
     }
-    .nav-links a:hover { color: var(--cobalt); }
-    .nav-divider {
-      width: 1px;
-      height: 16px;
-      background: var(--border-strong);
-    }
+    .nav-links a:hover { color: var(--navy); }
+
     .lang-btn {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
+      appearance: none;
       background: var(--surface);
-      color: var(--text);
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      padding: 3px 9px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-2);
       cursor: pointer;
-      transition: all 0.15s ease;
     }
     .lang-btn:hover {
-      border-color: var(--cobalt);
-      color: var(--cobalt);
-      background: var(--cobalt-soft);
+      border-color: var(--navy);
+      color: var(--navy);
     }
 
-    /* Main Container */
-    .container {
-      max-width: 1080px;
+    /* Main Layout */
+    .page {
+      max-width: 900px;
       margin: 0 auto;
-      padding: 36px 24px 64px;
-      display: flex;
-      flex-direction: column;
-      gap: 56px;
+      padding: 44px 24px 64px;
     }
 
-    /* Hero */
-    .hero-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 34px 36px;
-      box-shadow: var(--shadow-md);
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-card::before {
-      content: "";
-      position: absolute;
-      top: -120px;
-      right: -100px;
-      width: 380px;
-      height: 380px;
-      background: radial-gradient(circle, rgba(29, 78, 216, 0.08) 0%, rgba(15, 118, 110, 0.05) 45%, transparent 72%);
-      pointer-events: none;
-    }
-    .hero-grid {
+    /* Profile Header */
+    .profile {
       display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      gap: 28px;
-      align-items: center;
-      position: relative;
+      grid-template-columns: 104px minmax(0, 1fr);
+      gap: 26px;
+      align-items: start;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--rule);
     }
-    .avatar-box {
-      width: 118px;
-      height: 118px;
-      border-radius: 20px;
+
+    .avatar {
+      width: 104px;
+      height: 104px;
+      border-radius: 4px;
       overflow: hidden;
-      border: 3px solid var(--surface);
-      box-shadow: 0 0 0 1px var(--border-strong), 0 10px 24px rgba(15, 23, 42, 0.10);
-      background: linear-gradient(135deg, var(--cobalt), var(--teal));
+      border: 1px solid var(--rule);
+      background: var(--navy);
+      color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
-      font-size: 36px;
-      font-weight: 700;
+      font-size: 28px;
+      font-weight: 600;
       flex-shrink: 0;
     }
-    .avatar-box img {
+    .avatar img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: 50% 20%;
       display: block;
     }
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--teal);
-      background: var(--teal-soft);
-      border: 1px solid var(--teal-border);
-      padding: 4px 11px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--teal);
-      flex-shrink: 0;
-    }
-    .hero-name {
-      font-size: 32px;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.2;
-      color: var(--text);
-    }
-    .hero-role {
-      font-size: 16px;
-      font-weight: 600;
-      margin-top: 6px;
-      color: var(--text);
-    }
-    .hero-role .c-cobalt { color: var(--cobalt); }
-    .hero-role .c-teal { color: var(--teal); }
-    .hero-bio {
-      margin-top: 10px;
-      font-size: 14.5px;
-      color: var(--text-2);
-      max-width: 760px;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 8px 15px;
-      border-radius: 9px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.15s ease;
-      font-family: var(--font-sans);
-    }
-    .btn:hover {
-      text-decoration: none;
-      background: var(--surface-subtle);
-      transform: translateY(-1px);
-    }
-    .btn-primary {
-      background: var(--cobalt);
-      border-color: var(--cobalt);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.22);
-    }
-    .btn-primary:hover {
-      background: #1E40AF;
-      color: #fff;
-    }
-    .btn-mono { font-family: var(--font-mono); font-size: 12px; }
 
-    .kpi-grid {
-      margin-top: 26px;
-      padding-top: 22px;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .kpi-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-    }
-    .kpi-val {
-      font-family: var(--font-mono);
-      font-size: 24px;
-      font-weight: 800;
+    .profile-name {
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--navy);
       letter-spacing: -0.02em;
-      line-height: 1.15;
-    }
-    .kpi-val.cobalt { color: var(--cobalt); }
-    .kpi-val.teal { color: var(--teal); }
-    .kpi-val.amber { color: var(--amber); }
-    .kpi-val.ink { color: var(--text); }
-    .kpi-label {
-      margin-top: 5px;
-      font-size: 12.5px;
-      color: var(--text-2);
-      line-height: 1.45;
-    }
-
-    /* Section Header */
-    .sec-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      flex-wrap: wrap;
-    }
-    .sec-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--cobalt);
-      margin-bottom: 4px;
-    }
-    .sec-eyebrow.teal { color: var(--teal); }
-    .sec-title {
-      font-size: 23px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text);
       line-height: 1.25;
     }
-    .sec-sub {
-      font-size: 13.5px;
-      color: var(--text-2);
-      margin-top: 4px;
+
+    .profile-affil {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--muted);
     }
 
-    /* Grids & Cards */
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 22px 24px;
-      box-shadow: var(--shadow-sm);
-    }
-    .pillar-card {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      border-top: 3px solid var(--cobalt);
-    }
-    .pillar-card.teal { border-top-color: var(--teal); }
-    .pillar-tag {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--cobalt);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .pillar-card.teal .pillar-tag { color: var(--teal); }
-    .pillar-card h3 {
-      font-size: 17.5px;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.3;
-    }
-    .pillar-card ul {
-      padding-left: 18px;
-      font-size: 13.5px;
-      color: var(--text-2);
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .pillar-note {
-      margin-top: auto;
-      font-size: 12.5px;
-      color: var(--text-2);
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-    }
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .chip {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 500;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      color: var(--text-2);
-    }
-    .chip.cobalt { background: var(--cobalt-soft); border-color: var(--cobalt-border); color: var(--cobalt); }
-    .chip.teal { background: var(--teal-soft); border-color: var(--teal-border); color: var(--teal); }
-    .chip.amber { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
-
-    /* Interactive Software Architecture Block */
-    .seg-bar {
-      display: inline-flex;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 3px;
-      gap: 3px;
-      flex-wrap: wrap;
-    }
-    .seg-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-2);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 6px 13px;
-      border-radius: 7px;
-      cursor: pointer;
-      font-family: var(--font-sans);
-      transition: all 0.15s ease;
-    }
-    .seg-btn:hover { color: var(--text); }
-    .seg-btn.active {
-      background: var(--surface);
-      color: var(--cobalt);
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
-    }
-    .seg-btn.active.teal { color: var(--teal); }
-
-    .arch-grid {
-      display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 16px;
-      align-items: stretch;
-    }
-    .stage-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
+    .profile-bio {
       margin-top: 12px;
+      font-size: 14.5px;
+      color: var(--ink-2);
+      line-height: 1.72;
+      max-width: 680px;
     }
-    .stage-btn {
-      text-align: left;
-      background: var(--bg);
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 13px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      font-family: var(--font-sans);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .stage-btn:hover { border-color: var(--cobalt-border); background: var(--surface); }
-    .stage-btn.selected {
-      border-color: var(--cobalt);
-      background: var(--cobalt-soft);
-      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.1);
-    }
-    .stage-btn.selected.teal-mode {
-      border-color: var(--teal);
-      background: var(--teal-soft);
-      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.1);
-    }
-    .stage-num {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--cobalt);
-    }
-    .stage-btn.teal-mode .stage-num { color: var(--teal); }
-    .stage-name { font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.3; }
-    .stage-sub { font-size: 11.5px; color: var(--text-3); line-height: 1.35; }
 
-    .inspector-card {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px 22px;
-      box-shadow: var(--shadow-sm);
-    }
-    .insp-step {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--cobalt);
-      text-transform: uppercase;
-    }
-    .insp-title { font-size: 17px; font-weight: 700; color: var(--text); }
-    .insp-desc { font-size: 13.5px; color: var(--text-2); line-height: 1.6; }
-    .insp-kv {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin-top: auto;
-    }
-    .kv-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 11px;
-    }
-    .kv-k { font-size: 11px; color: var(--text-3); }
-    .kv-v { font-family: var(--font-mono); font-size: 13.5px; font-weight: 700; color: var(--text); margin-top: 2px; }
-
-    .bench-strip {
+    .profile-links {
       margin-top: 14px;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 13.5px;
     }
-    .bench-mini {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
+    .profile-links a {
+      border-bottom: 1px solid #CBD5E1;
+      padding-bottom: 1px;
     }
-    .bench-mini-k {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-3);
-      text-transform: uppercase;
+    .profile-links a:hover {
+      text-decoration: none;
+      border-bottom-color: var(--navy);
     }
-    .bench-mini-v {
-      font-family: var(--font-mono);
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-      margin: 4px 0;
-    }
-    .bench-mini-d { font-size: 12.5px; color: var(--text-2); line-height: 1.45; }
 
-    /* Publications */
+    /* Sections */
+    .section {
+      padding-top: 34px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* Research Grid */
+    .research-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .research-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-top: 2px solid var(--navy);
+      padding: 20px 22px;
+    }
+
+    .research-card h3 {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .research-card p {
+      font-size: 13.8px;
+      color: var(--ink-2);
+      line-height: 1.68;
+    }
+
+    .research-meta {
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 11.8px;
+      color: var(--muted);
+    }
+
+    /* Publications List */
     .pub-list {
       display: flex;
       flex-direction: column;
-      gap: 14px;
     }
-    .pub-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--cobalt);
-      border-radius: var(--radius-md);
-      padding: 20px 22px;
-      box-shadow: var(--shadow-sm);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+    .pub-item {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--rule);
     }
-    .pub-card[data-cat="ai4s"] { border-left-color: var(--teal); }
-    .pub-card[data-cat="spin"] { border-left-color: var(--cobalt); }
-    .pub-card.hidden { display: none; }
-    .pub-top {
+    .pub-item:first-child { padding-top: 4px; }
+    .pub-item:last-child { border-bottom: none; }
+
+    .pub-head {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .pub-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .badge {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text-2);
-    }
-    .badge.cobalt { background: var(--cobalt-soft); border-color: var(--cobalt-border); color: var(--cobalt); }
-    .badge.teal { background: var(--teal-soft); border-color: var(--teal-border); color: var(--teal); }
-    .badge.amber { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
-    .pub-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.4;
+      gap: 4px 14px;
       margin-bottom: 5px;
     }
-    .pub-authors {
-      font-size: 13px;
-      color: var(--text-3);
-      margin-bottom: 8px;
-    }
-    .pub-authors strong { color: var(--text); }
-    .pub-desc {
-      font-size: 13.5px;
-      color: var(--text-2);
-      line-height: 1.6;
-    }
-    .pub-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .pub-link {
+
+    .pub-status {
       font-family: var(--font-mono);
       font-size: 11.5px;
+      color: var(--navy);
+      background: var(--navy-soft);
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      padding: 1px 7px;
+      white-space: nowrap;
+    }
+    .pub-status.muted {
+      color: var(--ink-2);
+      background: #F4F4F5;
+    }
+
+    .pub-title {
+      font-size: 15.2px;
       font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 7px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--text);
-      text-decoration: none;
-    }
-    .pub-link:hover {
-      border-color: var(--cobalt);
-      color: var(--cobalt);
-      background: var(--cobalt-soft);
-      text-decoration: none;
-    }
-
-    /* Technical Notes */
-    .note-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 22px 24px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .note-meta {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--teal);
-      text-transform: uppercase;
-    }
-    .note-meta.cobalt { color: var(--cobalt); }
-    .note-card h3 { font-size: 16.5px; font-weight: 700; color: var(--text); line-height: 1.35; }
-    .note-card p { font-size: 13.5px; color: var(--text-2); }
-    .note-footer { margin-top: auto; padding-top: 6px; }
-
-    /* Background & Timeline */
-    .timeline {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      position: relative;
-      padding-left: 20px;
-      border-left: 2px solid var(--border-strong);
-    }
-    .tl-item {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px 20px;
-      box-shadow: var(--shadow-sm);
-    }
-    .tl-item::before {
-      content: "";
-      position: absolute;
-      left: -27px;
-      top: 20px;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--surface);
-      border: 3px solid var(--cobalt);
-    }
-    .tl-item.secondary::before { border-color: var(--border-strong); }
-    .tl-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
+      color: var(--ink);
+      line-height: 1.45;
       margin-bottom: 4px;
     }
-    .tl-title { font-size: 15px; font-weight: 700; color: var(--text); }
-    .tl-date { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--cobalt); }
-    .tl-desc { font-size: 13.5px; color: var(--text-2); }
 
-    .stack-card h3 {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 10px;
+    .pub-authors {
+      font-size: 13.2px;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    .pub-desc {
+      font-size: 13.7px;
+      color: var(--ink-2);
+      line-height: 1.68;
+    }
+
+    .pub-links {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .pub-links a {
+      border-bottom: 1px solid #CBD5E1;
+    }
+    .pub-links a:hover {
+      text-decoration: none;
+      border-bottom-color: var(--navy);
+    }
+
+    /* Background & Tools */
+    .cv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-bottom: 24px;
+    }
+
+    .cv-row {
+      display: grid;
+      grid-template-columns: 128px minmax(0, 1fr);
+      gap: 16px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .cv-date {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--muted);
+      padding-top: 2px;
+      white-space: nowrap;
+    }
+
+    .cv-body { color: var(--ink-2); }
+    .cv-body strong { color: var(--ink); }
+
+    .tools-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1.5px solid var(--ink);
+      font-size: 13.7px;
+      background: var(--surface);
+    }
+
+    .tools-table td {
+      padding: 9px 12px;
+      vertical-align: top;
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink-2);
+      line-height: 1.6;
+    }
+    .tools-table tr:last-child td { border-bottom: none; }
+    .tools-table td:first-child {
+      width: 158px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
     }
 
     /* Footer */
     .site-footer {
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-      padding: 28px 24px;
-      color: var(--text-3);
-      font-size: 13px;
-    }
-    .footer-inner {
-      max-width: 1080px;
-      margin: 0 auto;
+      margin-top: 46px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
     }
+
     .footer-links {
       display: flex;
       flex-wrap: wrap;
@@ -742,91 +404,32 @@
       font-size: 12px;
     }
 
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 300;
-      background: rgba(15, 23, 42, 0.56);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+    /* Responsive */
+    @media (max-width: 720px) {
+      .nav-inner { padding: 0 16px; }
+      .nav-links { gap: 12px; }
+      .nav-links a.hide-xs { display: none; }
+      .page { padding: 28px 16px 48px; }
+      .profile { grid-template-columns: 1fr; gap: 16px; }
+      .avatar { width: 84px; height: 84px; }
+      .profile-name { font-size: 24px; }
+      .research-grid { grid-template-columns: 1fr; }
+      .pub-status { white-space: normal; line-height: 1.45; }
+      .cv-row { grid-template-columns: 1fr; gap: 2px; }
+      .tools-table td:first-child { width: auto; white-space: normal; }
+      .tools-table tr { display: grid; grid-template-columns: 1fr; border-bottom: 1px solid var(--rule); }
+      .tools-table tr:last-child { border-bottom: none; }
+      .tools-table td { border-bottom: none; padding: 6px 10px; }
+      .tools-table td:first-child { padding-bottom: 0; }
     }
-    .modal-backdrop.open { display: flex; }
-    .modal-dialog {
-      background: var(--surface);
-      border-radius: var(--radius-lg);
-      max-width: 720px;
-      width: 100%;
-      max-height: 86vh;
-      overflow-y: auto;
-      padding: 28px 30px;
-      position: relative;
-      box-shadow: var(--shadow-lg);
-    }
-    .modal-close {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 18px;
-      cursor: pointer;
-    }
-    .modal-close:hover { background: var(--surface-subtle); }
-    .modal-meta {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--cobalt);
-      margin-bottom: 6px;
-    }
-    .modal-title {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--text);
-      padding-right: 36px;
-      margin-bottom: 14px;
-      line-height: 1.3;
-    }
-    .modal-body p { font-size: 14px; color: var(--text-2); margin-bottom: 12px; }
-    .modal-body h4 { font-size: 15px; font-weight: 700; color: var(--text); margin: 16px 0 6px; }
-    .modal-body ul { padding-left: 18px; font-size: 13.5px; color: var(--text-2); margin-bottom: 12px; }
-    .modal-body li { margin-bottom: 5px; }
 
-    @media (max-width: 900px) {
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid-2, .grid-3, .arch-grid, .bench-strip { grid-template-columns: 1fr; }
-      .stage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 640px) {
-      .topbar { height: 54px; }
-      .nav-inner { padding: 0 12px; gap: 8px; }
-      .brand { font-size: 13.5px; gap: 7px; }
-      .nav-links { gap: 10px; flex-wrap: nowrap; }
-      .nav-links a { font-size: 12.5px; }
-      .nav-links a.hide-xs, .nav-links a.hide-sm, .nav-divider { display: none; }
-      .container { padding: 18px 14px 44px; gap: 36px; }
-      .hero-card { padding: 20px 16px; }
-      .hero-grid { grid-template-columns: 1fr; gap: 16px; }
-      .avatar-box { width: 84px; height: 84px; border-radius: 16px; }
-      .hero-name { font-size: 24px; }
-      .stage-grid { grid-template-columns: 1fr; }
-      .kpi-grid { grid-template-columns: 1fr; }
-    }
+    /* Print */
     @media print {
-      @page { margin: 12mm; }
-      .topbar, .hero-actions, .seg-bar, .note-footer, .modal-backdrop, .arch-hint-chip { display: none !important; }
-      body { background: #fff; }
-      .container { padding: 0; gap: 28px; }
-      .sec-head { break-inside: avoid; page-break-inside: avoid; break-after: avoid; page-break-after: avoid; }
-      .card, .hero-card, .pub-card, .tl-item, .note-card, .bench-mini { box-shadow: none; break-inside: avoid; page-break-inside: avoid; }
+      @page { margin: 14mm; }
+      body { background: #FFFFFF; font-size: 13px; }
+      .topbar, .lang-btn { display: none !important; }
+      .page { max-width: none; padding: 0; }
+      .research-card, .pub-item, .cv-row, .tools-table { break-inside: avoid; page-break-inside: avoid; }
     }
   </style>
 </head>
@@ -834,1027 +437,311 @@
 
   <header class="topbar">
     <div class="nav-inner">
-      <a href="#top" class="brand">
-        <span class="brand-mark">CQ</span>
-        <span data-i18n="nav_brand">钱昌天 · Changtian Qian</span>
-      </a>
+      <a href="#top" class="brand" data-i18n="nav_brand">钱昌天 · Changtian Qian</a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#research" class="hide-sm" data-i18n="nav_research">研究方向</a>
-        <a href="#software" data-i18n="nav_software">开源系统</a>
-        <a href="#publications" data-i18n="nav_pubs">论文成果</a>
-        <a href="#notes" class="hide-xs" data-i18n="nav_notes">技术笔记</a>
-        <a href="#background" class="hide-xs" data-i18n="nav_bg">背景</a>
-        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="#research" data-i18n="nav_research">研究方向</a>
+        <a href="#publications" data-i18n="nav_pubs">论文与软件</a>
+        <a href="#background" class="hide-xs" data-i18n="nav_bg">背景与工具</a>
         <a href="https://github.com/QIANCHANGKING" target="_blank" rel="noopener noreferrer" class="hide-xs">GitHub</a>
         <button type="button" id="langToggle" class="lang-btn" aria-label="Switch language">EN</button>
       </nav>
     </div>
   </header>
 
-  <main id="top" class="container">
+  <main id="top" class="page">
 
-    <!-- HERO -->
-    <section class="hero-card" aria-labelledby="hero-heading">
-      <div class="hero-grid">
-        <div class="avatar-box" id="avatarBox">
-          <img src="assets/avatar.jpg" alt="钱昌天 (Changtian Qian)" onerror="this.remove(); document.getElementById('avatarBox').textContent='钱';" />
+    <section class="profile" aria-labelledby="profile-name">
+      <div class="avatar" id="avatarBox">
+        <img src="assets/avatar.jpg" alt="钱昌天 (Changtian Qian)" onerror="this.remove(); document.getElementById('avatarBox').textContent='CQ';" />
+      </div>
+      <div>
+        <h1 id="profile-name" class="profile-name" data-i18n="profile_name">钱昌天（Changtian Qian）</h1>
+        <p class="profile-affil" data-i18n="profile_affil">首都师范大学物理系 · 原子与分子物理硕士一年级在读（2026.09 – 2029.06）· 北京</p>
+        <p class="profile-bio" data-i18n-html="profile_bio">
+          主要从事强旋轨耦合稀土团簇（<code>Ln@Au<sub>5</sub> / Ln@Au<sub>5</sub><sup>−</sup></code>）的相对论电子结构与分子磁性计算，以及原子团簇自动化第一性原理计算程序 <code>QuantumChem AI</code>（<code>v0.2.0</code>，MIT 开源）的开发。近期也开始初步调研开放量子系统的核自旋浴退相干与自旋弛豫仿真（<code>PyCCE</code> / <code>QuTiP</code>）。
+        </p>
+        <div class="profile-links">
+          <a href="mailto:qianchangdtw@gmail.com">qianchangdtw@gmail.com</a>
+          <a href="https://github.com/QIANCHANGKING" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/QIANCHANGKING/quantumchem-ai" target="_blank" rel="noopener noreferrer">quantumchem-ai</a>
+          <a href="https://orcid.org/0009-0005-2464-3814" target="_blank" rel="noopener noreferrer">ORCID</a>
         </div>
-        <div>
-          <div class="status-pill">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span data-i18n="hero_status">首都师范大学物理系 · 原子与分子物理硕士在读 · 北京（导师支持线下科研实习 3–4 天/周）</span>
-          </div>
-          <h1 id="hero-heading" class="hero-name" data-i18n="hero_name">钱昌天（Changtian Qian）</h1>
-          <div class="hero-role" data-i18n-html="hero_role">
-            <span class="c-cobalt">自旋量子比特与开放量子系统仿真</span> × <span class="c-teal">规则约束 AI 科研自动化</span>
-          </div>
-          <p class="hero-bio" data-i18n-html="hero_bio">
-            聚焦两条相互咬合的技术主线：一是基于全电子相对论多参考态计算与开放量子系统求解器（<code>ORCA 6.1.1</code> / <code>PyCCE</code> / <code>QuTiP</code> / <code>ZEFOZ</code>）研究强旋轨耦合自旋哈密顿量、退相干与动力学解耦；二是构建声明式规则约束、断点续跑与数值防幻觉的自动化科研平台（<code>QuantumChem AI v0.2.0</code>，MIT 开源，已投稿 <em>CPC</em>），其核心编排架构可直接服务于自动化量子测控与实验工作流。
+      </div>
+    </section>
+
+    <section id="research" class="section">
+      <h2 class="section-title" data-i18n="sec_research">研究方向</h2>
+      <div class="research-grid">
+        <article class="research-card">
+          <h3 data-i18n="r1_title">强旋轨耦合体系与分子磁性计算</h3>
+          <p data-i18n-html="r1_desc">
+            使用 <code>ORCA 6.1.1</code> 全电子相对论 <code>DKH2 / DLU-X2C</code>（<code>SA-CASSCF / SC-NEVPT2</code> + <code>SINGLE_ANISO</code> / <code>EPRNMR</code>）计算重镧系团簇 <code>Ln@Au<sub>5</sub> / Ln@Au<sub>5</sub><sup>−</sup></code> 的晶场分裂、磁各向异性、<i>g</i> 张量与超精细耦合，关注相对论算符修正（<code>PictureChange 2</code>）及对称性允许的自旋–振动耦合。
           </p>
-          <div class="hero-actions">
-            <a href="#software" class="btn btn-primary" data-i18n="cta_software">查看 QuantumChem AI v0.2.0</a>
-            <a href="#publications" class="btn" data-i18n="cta_pubs">论文与仿真成果</a>
-            <a href="https://github.com/QIANCHANGKING/quantumchem-ai" target="_blank" rel="noopener noreferrer" class="btn btn-mono">GitHub: quantumchem-ai ↗</a>
-            <a href="https://orcid.org/0009-0005-2464-3814" target="_blank" rel="noopener noreferrer" class="btn btn-mono">ORCID ↗</a>
-            <a href="mailto:qianchangdtw@gmail.com" class="btn btn-mono">Email</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-val cobalt">99.41%</div>
-          <div class="kpi-label" data-i18n-html="kpi_1"><strong>216 Slurm 作业</strong> / 168/169 完成<br />29 次自主容错修复 · 0 人工卡死</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-val teal">40 / 40</div>
-          <div class="kpi-label" data-i18n-html="kpi_2"><strong>100% 数值幻觉阻断</strong><br />AST 门禁 0/83 元素硬编码 · 142 单测</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-val amber">2.71 ms</div>
-          <div class="kpi-label" data-i18n-html="kpi_3"><strong>CPMG (N=128) T₂ 延寿</strong><br />THF 1,806 核浴 (n=0.80) · 气相 2.84 ms</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-val ink">2,048 dim</div>
-          <div class="kpi-label" data-i18n-html="kpi_4"><strong>ZEFOZ 抗噪钟点求解</strong><br />QuTiP 4 K 保真度 0.9900 @ 1 ms</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- RESEARCH PILLARS -->
-    <section id="research">
-      <div class="sec-head">
-        <div>
-          <div class="sec-eyebrow" data-i18n="sec1_eyebrow">01 · Research &amp; Engineering Pillars</div>
-          <h2 class="sec-title" data-i18n="sec1_title">核心研究与工程方向</h2>
-          <p class="sec-sub" data-i18n="sec1_sub">以第一性原理物理建模为底座，用严格软件工程方法消除科学计算与自动化实验中的不确定性</p>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <article class="card pillar-card">
-          <div class="pillar-tag" data-i18n="p1_tag">PILLAR 01 · SPIN PHYSICS &amp; OPEN QUANTUM SYSTEMS</div>
-          <h3 data-i18n="p1_title">强 SOC 自旋量子比特与开放量子系统仿真</h3>
-          <ul>
-            <li data-i18n-html="p1_li1"><strong>有效自旋哈密顿量提取</strong>：使用全电子 <code>DKH2 / DLU-X2C</code> <code>SA-CASSCF/SC-NEVPT2</code> + <code>SINGLE_ANISO</code> / <code>EPRNMR</code>，系统提取非均匀 <em>g</em>-张量、超精细耦合张量 <code>A</code>、核电四极张量 <code>EFG</code> 与自旋–声子导数。</li>
-            <li data-i18n-html="p1_li2"><strong>核自旋浴退相干与动力学解耦</strong>：构建 <code>PyCCE</code>（CCE-2/3）千核级自旋浴模型，量化 CPMG 脉冲序列（<em>N</em> = 1–128）退相干延寿效应及同位素/抗衡离子噪声源贡献。</li>
-            <li data-i18n-html="p1_li3"><strong>门保真度、抗噪甜点与弛豫建模</strong>：采用 <code>QuTiP</code> Lindblad 主方程评估 4 K 存储/切换保真度，实现 2,048 维球面 <code>ZEFOZ</code> 钟点跃迁搜索与 Eckart 框架全谱自旋–声子弛豫 <em>T</em><sub>1</sub>(<em>T</em>) 计算。</li>
-          </ul>
-          <div class="pillar-note" data-i18n-html="p1_note">
-            <strong>方法可迁移性：</strong>有效自旋哈密顿量、非均匀 <em>g</em>-张量调控、时间关联退相位与动力学解耦（DD / RB）在底层数学与数值工具链上可直接对接半导体量子点（Ge/Si、InAs/InSb）自旋比特仿真。
-          </div>
-          <div class="tag-row">
-            <span class="chip cobalt">QuTiP</span>
-            <span class="chip cobalt">PyCCE</span>
-            <span class="chip cobalt">ZEFOZ</span>
-            <span class="chip">ORCA 6.1.1</span>
-            <span class="chip">SINGLE_ANISO</span>
-            <span class="chip">EPRNMR</span>
-          </div>
+          <p class="research-meta">ORCA 6.1.1 · DKH2 / DLU-X2C · SINGLE_ANISO · EPRNMR</p>
         </article>
 
-        <article class="card pillar-card teal">
-          <div class="pillar-tag" data-i18n="p2_tag">PILLAR 02 · RULE-GOVERNED SCIENTIFIC AUTOMATION</div>
-          <h3 data-i18n="p2_title">规则约束 AI4S 工作流与自动化测控软件架构</h3>
-          <ul>
-            <li data-i18n-html="p2_li1"><strong>确定性规则引擎与静态护栏</strong>：将物理与安全边界抽象为声明式 YAML 规则表与 <code>Pydantic v2</code> 强类型契约，配合持续 AST 静态门禁杜绝核心代码散落经验硬编码。</li>
-            <li data-i18n-html="p2_li2"><strong>幂等状态机与多后端插件解耦</strong>：基于 <code>SQLite</code> 断点续跑状态机（<code>S0–S7</code>）与 <code>Program / Runner</code> 插件注册表，统一封装商业与开源求解器并内置 Custodian 自愈及真异常安全熔断（fail-safe）。</li>
-            <li data-i18n-html="p2_li3"><strong>单位感知数值溯源防幻觉</strong>：在 LLM 报告层挂载 <code>@agent.output_validator</code>（<code>verify_grounded_numbers</code>），递归绑定原始 JSON/HDF5 数据并支持单位等价换算，严格禁止模型捏造任何科学数字。</li>
-          </ul>
-          <div class="pillar-note" data-i18n-html="p2_note">
-            <strong>自动化实验平移价值：</strong>底层实时控制交由硬件快环（FPGA/AWG 微秒级），Python 编排层负责外环自动调谐、栅压/磁场安全上限表、断点续测、<code>MockRunner</code> 离线 CI 与拟合结果防幻觉汇总。
-          </div>
-          <div class="tag-row">
-            <span class="chip teal">pydantic-ai</span>
-            <span class="chip teal">YAML + AST Gate</span>
-            <span class="chip teal">SQLite FSM</span>
-            <span class="chip">Slurm / HPC</span>
-            <span class="chip">Psi4 / G16 / ORCA</span>
-            <span class="chip">pytest / mypy</span>
-          </div>
+        <article class="research-card">
+          <h3 data-i18n="r2_title">原子团簇自动化第一性原理计算程序</h3>
+          <p data-i18n-html="r2_desc">
+            围绕团簇高通量计算中的实际瓶颈，开发 <code>QuantumChem AI v0.2.0</code>：结合原子间距矩阵本征值预筛（Hoffman–Wielandt 下界）与惯量主轴 Kabsch 对齐实现对称性与手性无关的异构体去重（<i>N</i> ≤ 64），按周期表物理属性配置基组/赝势与自适应自旋扫描，统一调用 <code>Gaussian 16</code>、<code>ORCA 6.1.1</code> 与 <code>Psi4 1.9.1</code> 并支持 Slurm 断点续算。
+          </p>
+          <p class="research-meta">Python · Gaussian 16 · ORCA 6.1.1 · Psi4 1.9.1 · Slurm</p>
         </article>
       </div>
     </section>
 
-    <!-- FLAGSHIP SOFTWARE -->
-    <section id="software">
-      <div class="sec-head">
-        <div>
-          <div class="sec-eyebrow teal" data-i18n="sec2_eyebrow">02 · Open-Source Flagship System</div>
-          <h2 class="sec-title" data-i18n="sec2_title">QuantumChem AI v0.2.0 — 规则约束多后端科研自动化平台</h2>
-          <p class="sec-sub" data-i18n="sec2_sub">MIT 开源 · 已投稿 Elsevier Computer Physics Communications (2026-12) · 点击切换视角与架构节点</p>
-        </div>
-        <div class="seg-bar" role="tablist" aria-label="Architecture view switcher">
-          <button type="button" role="tab" aria-selected="true" class="seg-btn active" data-arch-mode="qc" data-i18n="arch_tab_qc">当前实现 · 量子化学 (CPC)</button>
-          <button type="button" role="tab" aria-selected="false" class="seg-btn" data-arch-mode="exp" data-i18n="arch_tab_exp">架构抽象 · 自动化量子测量外环</button>
-        </div>
-      </div>
+    <section id="publications" class="section">
+      <h2 class="section-title" data-i18n="sec_pubs">论文与开源软件</h2>
+      <div class="pub-list">
 
-      <div class="arch-grid">
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <strong id="archBanner" style="font-size:13.5px;color:var(--text);"></strong>
-            <span class="chip arch-hint-chip" data-i18n="arch_hint">点击下方任意阶段查看设计细节</span>
-          </div>
-          <div class="stage-grid" id="stageGrid"></div>
-          <div id="archFooterNote" style="margin-top:12px;font-size:12px;color:var(--text-3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-            <span data-i18n-html="arch_principle">核心原则：<strong>LLM 仅做语义规划与有据解读，绝不绕过规则校验，绝不生成无源数值。</strong></span>
-            <span style="font-family:var(--font-mono);">MIT · 142 pytest · 0 ruff · 0 mypy</span>
-          </div>
-        </div>
-
-        <aside class="inspector-card" aria-live="polite">
-          <div class="insp-step" id="inspStep"></div>
-          <h3 class="insp-title" id="inspTitle"></h3>
-          <p class="insp-desc" id="inspDesc"></p>
-          <div class="tag-row" id="inspChips"></div>
-          <div class="insp-kv" id="inspKv"></div>
-        </aside>
-      </div>
-
-      <div class="bench-strip">
-        <div class="bench-mini">
-          <div class="bench-mini-k" data-i18n="bm1_k">CLUSTER THROUGHPUT &amp; RECOVERY</div>
-          <div class="bench-mini-v">168 / 169 (99.41%)</div>
-          <div class="bench-mini-d" data-i18n="bm1_d">8 团簇 216 个 Slurm 作业、29 次自主修复、0 人工卡死；实验光电子能谱 VDE MAE 0.2109 eV，ADE 0.1895 eV；唯一失败项 Al₁₂Cu⁻ 鞍点安全熔断。</div>
-        </div>
-        <div class="bench-mini">
-          <div class="bench-mini-k" data-i18n="bm2_k">INVARIANT GEOMETRY DEDUPLICATION</div>
-          <div class="bench-mini-v">F₁ = 1.0000 · 24.22×</div>
-          <div class="bench-mini-d" data-i18n="bm2_d">12 池 1,849 对异构体（含 Oₕ Au₃₈）0 浪费作业；特征谱预筛提速 5.03×，11 标准池快于 pymatgen Genetic 24.22×，95 次真实合并 0 误合并。</div>
-        </div>
-        <div class="bench-mini">
-          <div class="bench-mini-k" data-i18n="bm3_k">CROSS-BACKEND &amp; ANTI-HALLUCINATION</div>
-          <div class="bench-mini-v">≤ 0.00014 eV/atom · 40/40</div>
-          <div class="bench-mini-d" data-i18n="bm3_d">ORCA 6.1.1（MAE 0.00162）与开源 BSD-3 Psi4（|ΔE_b| ≤ 0.00014 eV/atom）高精度对齐 Gaussian 16；中英规划 50/50，对抗违规拦截 30/30，幻觉数字阻断 40/40。</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PUBLICATIONS & MANUSCRIPTS -->
-    <section id="publications">
-      <div class="sec-head">
-        <div>
-          <div class="sec-eyebrow" data-i18n="sec3_eyebrow">03 · Publications, Manuscripts &amp; Toolkits</div>
-          <h2 class="sec-title" data-i18n="sec3_title">代表性论文、开源软件与仿真资产</h2>
-          <p class="sec-sub" data-i18n="sec3_sub">按真实投稿与归档状态严谨列示，所有指标均对应可审计代码或单源真相数据（SSOT）</p>
-        </div>
-        <div class="seg-bar" role="tablist" aria-label="Filter publications">
-          <button type="button" role="tab" aria-selected="true" class="seg-btn active" data-pub-filter="all" data-i18n="filter_all">全部 (5)</button>
-          <button type="button" role="tab" aria-selected="false" class="seg-btn" data-pub-filter="spin" data-i18n="filter_spin">自旋与相对论物理 (4)</button>
-          <button type="button" role="tab" aria-selected="false" class="seg-btn" data-pub-filter="ai4s" data-i18n="filter_ai4s">AI4S 与科研软件 (1)</button>
-        </div>
-      </div>
-
-      <div class="pub-list" id="pubList">
-        <article class="pub-card" data-cat="ai4s">
-          <div class="pub-top">
-            <div class="pub-badges">
-              <span class="badge teal" data-i18n="pub1_status">Submitted · Computer Physics Communications (Dec 2026)</span>
-              <span class="badge" data-i18n="pub1_role">Sole &amp; Corresponding Author</span>
-            </div>
-            <span class="chip">v0.2.0 · MIT</span>
+        <article class="pub-item">
+          <div class="pub-head">
+            <span class="pub-status" data-i18n="p1_status">已投稿 · Computer Physics Communications (2026-12-21)</span>
+            <span class="pub-status muted" data-i18n="p1_role">独立作者 / 通讯作者</span>
           </div>
           <h3 class="pub-title">QuantumChem AI: A Rule-Governed, Multi-Backend Electronic-Structure Workflow Program for All-Element Atomic Clusters</h3>
-          <div class="pub-authors"><strong>Changtian Qian</strong> (Department of Physics, Capital Normal University)</div>
-          <p class="pub-desc" data-i18n="pub1_desc">
-            提出声明式 YAML 规则引擎 + AST 静态零硬编码门禁（83 个 Python 文件 0 元素分支）、三阶段不变量异构体去重（距离特征谱 + Hoffman–Wielandt 门控，12 池 F₁ = 1.0000）、SQLite S0–S7 幂等状态机、Gaussian/ORCA/Psi4 多后端解耦及单位感知数值防幻觉校验器（40/40 阻断）。完成 216 个 Slurm 作业 99.41% 无人值守收敛与 142 项离线单测。
+          <div class="pub-authors"><strong>Changtian Qian</strong> · Department of Physics, Capital Normal University · <code>COMPHY-D-26-01781</code></div>
+          <p class="pub-desc" data-i18n-html="p1_desc">
+            由 <code>v0.1.0</code> 升级至 <code>v0.2.0</code>（MIT 开源，142 项离线单元测试）。在 8 个气相团簇（<code>PBE0-D3BJ/def2-TZVP</code>）上对照实验光电子能谱，VDE 平均误差 0.2109 eV（<i>n</i> = 7）、ADE 0.1895 eV（<i>n</i> = 6）；12 组去重基准集（1,849 对）零误判，11 组标准集较 <code>pymatgen</code> 遗传匹配快 24.22×，本征值预筛提速 5.03×，真实搜索池 0/95 误合并并节省约 56% 冗余 DFT 计算；结合能偏差 <code>ORCA 6.1.1</code> 0.00162、<code>Psi4 1.9.1</code> ≤ 0.00014 eV/atom；216 次 Slurm 作业完成 168/169（自动修复 29 次）。
           </p>
           <div class="pub-links">
-            <a class="pub-link" href="https://github.com/QIANCHANGKING/quantumchem-ai" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
-            <a class="pub-link" href="https://doi.org/10.5281/zenodo.24501860" target="_blank" rel="noopener noreferrer">Zenodo DOI (v0.1.0 archive) ↗</a>
+            <a href="https://github.com/QIANCHANGKING/quantumchem-ai" target="_blank" rel="noopener noreferrer" data-i18n="p1_gh">GitHub (v0.2.0) ↗</a>
+            <a href="https://doi.org/10.5281/zenodo.24501860" target="_blank" rel="noopener noreferrer" data-i18n="p1_zen">Zenodo (v0.1.0 归档) ↗</a>
           </div>
         </article>
 
-        <article class="pub-card" data-cat="spin">
-          <div class="pub-top">
-            <div class="pub-badges">
-              <span class="badge cobalt" data-i18n="pub2_status">Under Review · J. Phys. Chem. A (Transferred from JACS)</span>
-              <span class="badge" data-i18n="pub2_role">First Author</span>
-            </div>
-            <span class="chip">DKH2 / DLU-X2C · EPRNMR</span>
+        <article class="pub-item">
+          <div class="pub-head">
+            <span class="pub-status" data-i18n="p2_status">在审 · J. Phys. Chem. A（由 JACS 转投）</span>
+            <span class="pub-status muted" data-i18n="p2_role">第一作者</span>
           </div>
           <h3 class="pub-title">Topology- and Redox-Switchable Relativistic Magnetic Anisotropy and Superatomic Spin-Qubit Duplex Switching in Heavy-Lanthanide Gold Pentamers</h3>
           <div class="pub-authors"><strong>Changtian Qian</strong>, Yulei Shi</div>
-          <p class="pub-desc" data-i18n="pub2_desc">
-            采用全电子 DKH2 / DLU-X2C SA-CASSCF/SC-NEVPT2 + SINGLE_ANISO 与全绘景变换（PictureChange 2）EPRNMR 建立重镧系 Ln@Au₅⁰/⁻（Tb–Yb）三区相对论耦合机制：揭示 open4 拓扑 2.3–8.3× 共价晶场增强（Er U_calc = 258.34 cm⁻¹，Dy 139.65 cm⁻¹）及 TmAu₅⁻ Kramers 保护势垒（312.00 cm⁻¹）；提出 4f 静默 Yb@Au₅ 笼中心 S=1/2 自旋比特（g_iso = 1.9345，流形分离 4.39 eV 隔离能隙，对称选律分辨 A″ 禁戒与面内 A₁ 模 |∂g/∂Q| = 0.048–0.123 Å⁻¹，¹⁹⁷Au 超精细分辨及 689.0 → 508.5 nm 光磁双工读出）。
+          <p class="pub-desc" data-i18n-html="p2_desc">
+            采用全电子 <code>DKH2 / DLU-X2C</code>（<code>SA-CASSCF / SC-NEVPT2 + SINGLE_ANISO + EPRNMR</code>）研究重镧系 <code>Ln@Au<sub>5</sub> / Ln@Au<sub>5</sub><sup>−</sup></code>（Tb–Yb）：揭示 <code>open4</code> 拓扑相对点电荷模型的 2.3–8.3× 共价晶场增强（Er 258.34 cm<sup>−1</sup> / 371.7 K，Dy 139.65 cm<sup>−1</sup>）及 TmAu<sub>5</sub><sup>−</sup> 势垒 312.00 cm<sup>−1</sup>；<code>Yb@Au<sub>5</sub></code> 全电子 <i>g</i> 张量 [1.9026, 1.9471, 1.9476]（<i>g</i><sub>iso</sub> = 1.9345，与 Ba@Au<sub>5</sub> 差 0.0006），流形分离 4f<sup>14</sup>–4f<sup>13</sup> 能隙 4.39 eV，完整相对论算符修正（<code>PictureChange 2</code>）使重原子 |<i>A</i><sub>iso</sub>| 上调 20–35%，<i>σ</i><sub>h</sub> 对称允许面内 <i>A</i><sub>1</sub> 模 |∂<i>g</i>/∂<i>Q</i>| = 0.048–0.123 Å<sup>−1</sup>（氧化还原开关 689.0 → 508.5 nm）。
           </p>
         </article>
 
-        <article class="pub-card" data-cat="spin">
-          <div class="pub-top">
-            <div class="pub-badges">
-              <span class="badge amber" data-i18n="pub3_status">Archived Simulation Toolkit &amp; SSOT Dataset (Dec 2026)</span>
-              <span class="badge" data-i18n="pub3_role">Sole Developer &amp; Researcher</span>
-            </div>
-            <span class="chip">PyCCE · QuTiP · 30/30 pytest</span>
-          </div>
-          <h3 class="pub-title" data-i18n="pub3_title">Open Quantum System Spin-Dynamics Suite: PyCCE CPMG Decoherence, 2048-Dim ZEFOZ Clock Transitions &amp; QuTiP Nuclear Memory</h3>
-          <div class="pub-authors"><strong>Changtian Qian</strong></div>
-          <p class="pub-desc" data-i18n="pub3_desc">
-            自研开放量子系统与自旋动力学仿真流水线（含 500 文件 SHA-256 指纹校验与 30/30 pytest 回归测试）：完成 1,806–1,943 核自旋浴 PyCCE（CCE-2/3）CPMG 动力学解耦延寿（THF 构型 34.90 → 2,705.86 µs @ N=128, n=0.80；气相达 2,841.63 µs 触及 n=0.30 下界；量化抗衡离子质子噪声拖累）、2,048 维/48 维球面 ZEFOZ 钟点跃迁搜索（主钟跃迁 602.45 MHz @ 62.64 mT，曲率 0.00357 MHz/mT²，最低曲率达 0.0012 MHz/mT²）、Eckart PAF 自旋–声子 T₁（2 K 364.0 s / 4 K 25.42 s）及 QuTiP 4 K Lindblad 核存储保真度相图（50 ns 绝热抑制 39.0% EFG 重排泄漏，¹⁷³Yb @ 1 ms F = 0.9900）。
-          </p>
-        </article>
-
-        <article class="pub-card" data-cat="spin">
-          <div class="pub-top">
-            <div class="pub-badges">
-              <span class="badge" data-i18n="pub4_status">Manuscript Ready for Submission · Target Angew. Chem. Int. Ed.</span>
-              <span class="badge" data-i18n="pub4_role">Sole First Author</span>
-            </div>
-            <span class="chip">PBE0-D3(BJ) · 41 Stationary Points</span>
+        <article class="pub-item">
+          <div class="pub-head">
+            <span class="pub-status muted" data-i18n="p3_status">已完稿待投 · 目标 Angew. Chem. Int. Ed.</span>
+            <span class="pub-status muted" data-i18n="p3_role">唯一第一作者</span>
           </div>
           <h3 class="pub-title">Superatomic Shell Persistence, Spin Competition, and Twin-Divalent Charge-State Switching in Heavy-Lanthanide Gold Pentamers</h3>
           <div class="pub-authors"><strong>Changtian Qian</strong>, Yulei Shi et al.</div>
-          <p class="pub-desc" data-i18n="pub4_desc">
-            基于标量相对论 PBE0-D3(BJ)/def2-TZVP 完成 41 个经频率与波函数稳定性双重核验的驻点与 10 个规范基态，整合 2D/3D SAMO 投影、多维电荷互证、五泛函基准及全覆盖 TD-DFT（N_states = 80–180）。
+          <p class="pub-desc" data-i18n-html="p3_desc">
+            基于标量相对论 <code>PBE0-D3BJ/def2-TZVP</code> 完成 41 个经频率与波函数稳定性核验的驻点与 10 个规范基态，系统分析重镧系超原子壳层持续性、自旋竞争与价态开关机制。
           </p>
         </article>
 
-        <article class="pub-card" data-cat="spin">
-          <div class="pub-top">
-            <div class="pub-badges">
-              <span class="badge" data-i18n="pub5_status">Manuscript Ready for Submission · Target Angew. Chem. Int. Ed.</span>
-              <span class="badge" data-i18n="pub5_role">Second Author</span>
-            </div>
-            <span class="chip">La–Gd@Au₅ · Shell Rigidity</span>
+        <article class="pub-item">
+          <div class="pub-head">
+            <span class="pub-status muted" data-i18n="p4_status">已完稿待投 · 目标 Angew. Chem. Int. Ed.</span>
+            <span class="pub-status muted" data-i18n="p4_role">第二作者</span>
           </div>
-          <h3 class="pub-title">Electronic Structural Rigidity in Lanthanide-Encapsulated Au₅ Superatoms: Decoupling of Localized 4f Electrons from Delocalized Shell Configurations and Its Limits</h3>
+          <h3 class="pub-title">Electronic Structural Rigidity in Lanthanide-Encapsulated Au<sub>5</sub> Superatoms: Decoupling of Localized 4f Electrons from Delocalized Shell Configurations and Its Limits</h3>
           <div class="pub-authors">Zhao, <strong>Changtian Qian</strong>, Yulei Shi et al.</div>
-          <p class="pub-desc" data-i18n="pub5_desc">
-            系统刻画轻中镧系 La–Gd@Au₅ 离域超原子壳层与局域 4f 电子解耦刚性相图及其拓扑/价态破缺边界。
+          <p class="pub-desc" data-i18n-html="p4_desc">
+            系统刻画轻中镧系 <code>La–Gd@Au<sub>5</sub></code> 离域超原子壳层与局域 4f 电子的解耦刚性相图及其拓扑/价态破缺边界。
           </p>
         </article>
+
+        <article class="pub-item">
+          <div class="pub-head">
+            <span class="pub-status muted" data-i18n="p5_status">在研 · 初步探索</span>
+            <span class="pub-status muted" data-i18n="p5_role">研一后续方向</span>
+          </div>
+          <h3 class="pub-title" data-i18n="p5_title">配体保护稀土超原子的退相干与自旋弛豫建模</h3>
+          <p class="pub-desc" data-i18n-html="p5_desc">
+            初步尝试将 <code>ORCA</code> 计算得到的自旋参数与 <code>PyCCE</code> / <code>QuTiP</code> 相结合，调研 <code>[Ln@Au<sub>5</sub>L<sub>2</sub>] / [Ln@Au<sub>5</sub>L<sub>2</sub>]<sup>−</sup></code> 体系中的核自旋浴退相干与自旋–声子弛豫规律，相关模型与数值细节仍在验证中。
+          </p>
+        </article>
+
       </div>
     </section>
 
-    <!-- TECHNICAL NOTES -->
-    <section id="notes">
-      <div class="sec-head">
-        <div>
-          <div class="sec-eyebrow teal" data-i18n="sec4_eyebrow">04 · Technical Notes</div>
-          <h2 class="sec-title" data-i18n="sec4_title">工程与物理方法笔记</h2>
-          <p class="sec-sub" data-i18n="sec4_sub">记录科研自动化防幻觉设计与开放量子系统数值仿真中的关键坑点与工程取舍</p>
+    <section id="background" class="section">
+      <h2 class="section-title" data-i18n="sec_bg">背景与常用工具</h2>
+
+      <div class="cv-list">
+        <div class="cv-row">
+          <span class="cv-date">2026.09 – 2029.06</span>
+          <div class="cv-body" data-i18n-html="cv1"><strong>首都师范大学</strong> · 物理系，原子与分子物理（硕士在读）</div>
+        </div>
+        <div class="cv-row">
+          <span class="cv-date">2026.06 – 2026.08</span>
+          <div class="cv-body" data-i18n-html="cv2"><strong>3D Academy（菲律宾宿务）</strong> · 中文学生支持（全英文国际团队协作）</div>
+        </div>
+        <div class="cv-row">
+          <span class="cv-date">2024.04 – 2026.06</span>
+          <div class="cv-body" data-i18n-html="cv3"><strong>高中物理与物理竞赛教师</strong> · 物理课程体系教学与模型讲解</div>
+        </div>
+        <div class="cv-row">
+          <span class="cv-date">2019.09 – 2023.06</span>
+          <div class="cv-body" data-i18n-html="cv4"><strong>燕山大学</strong> · 应用物理学（理学学士）</div>
         </div>
       </div>
 
-      <div class="grid-2">
-        <article class="note-card">
-          <div class="note-meta" data-i18n="n1_meta">AI4S ENGINEERING · GUARDRAILS</div>
-          <h3 data-i18n="n1_title">为什么科研 Agent 必须“零幻觉、零硬编码”：从 QuantumChem AI 到自动化测控的工程护栏</h3>
-          <p data-i18n="n1_desc">
-            科学自动化最危险的不是算得慢，而是静默报错、参数越界与大模型捏造数字。本文拆解 YAML 规则表、AST 静态门禁、快慢环解耦与单位感知 verify_grounded_numbers 的设计逻辑。
-          </p>
-          <div class="note-footer">
-            <button type="button" class="btn note-open-btn" data-note="guardrails" data-i18n="read_note">阅读全文 ↗</button>
-          </div>
-        </article>
-
-        <article class="note-card">
-          <div class="note-meta cobalt" data-i18n="n2_meta">OPEN QUANTUM SYSTEMS · SPIN DYNAMICS</div>
-          <h3 data-i18n="n2_title">开放量子系统自旋仿真笔记：g-张量提取、PyCCE 动力学解耦与 QuTiP 保真度</h3>
-          <p data-i18n="n2_desc">
-            总结从全电子 DLU-X2C 参数提取到 PyCCE 核自旋浴 CPMG 拟合边界（拉伸指数 n 调制）、2048 维 ZEFOZ 搜索及 QuTiP Lindblad 氧化还原泄漏抑制的数值验证实践。
-          </p>
-          <div class="note-footer">
-            <button type="button" class="btn note-open-btn" data-note="spin-sim" data-i18n="read_note">阅读全文 ↗</button>
-          </div>
-        </article>
-      </div>
+      <table class="tools-table" aria-label="常用工具与软件">
+        <tbody>
+          <tr>
+            <td data-i18n="t1_k">电子结构与磁性</td>
+            <td data-i18n-html="t1_v"><code>ORCA 6.1.1</code>、<code>Gaussian 16</code>、<code>Psi4 1.9.1</code>、<code>Multiwfn</code>、<code>xTB</code>、<code>ABCluster</code>、<code>SINGLE_ANISO / EPRNMR</code></td>
+          </tr>
+          <tr>
+            <td data-i18n="t2_k">科学计算与集群</td>
+            <td data-i18n-html="t2_v"><code>Python</code>、<code>NumPy / SciPy / ASE / pymatgen</code>、<code>Linux / Slurm</code></td>
+          </tr>
+          <tr>
+            <td data-i18n="t3_k">调研拓展与语言</td>
+            <td data-i18n-html="t3_v"><code>PyCCE / QuTiP</code>（初步调研与算例尝试）；英语雅思 6.0</td>
+          </tr>
+        </tbody>
+      </table>
     </section>
 
-    <!-- BACKGROUND & STACK -->
-    <section id="background">
-      <div class="sec-head">
-        <div>
-          <div class="sec-eyebrow" data-i18n="sec5_eyebrow">05 · Education, Experience &amp; Stack</div>
-          <h2 class="sec-title" data-i18n="sec5_title">教育背景、经历与技术栈</h2>
-          <p class="sec-sub" data-i18n="sec5_sub">扎实的物理直觉 + 可落地的科研工程能力 + 清晰的中英双语跨学科沟通表达</p>
-        </div>
-      </div>
-
-      <div class="timeline">
-        <div class="tl-item">
-          <div class="tl-head">
-            <span class="tl-title" data-i18n="tl1_title">首都师范大学（Capital Normal University）· 原子与分子物理（硕士在读）</span>
-            <span class="tl-date">2026.09 – 2029.06</span>
-          </div>
-          <p class="tl-desc" data-i18n="tl1_desc">研究方向：相对论多参考态量子化学、分子自旋量子比特与开放量子系统仿真、规则约束 AI4S 自动化科研平台。维护多节点 Linux / Slurm 异构计算生产护栏（48 物理核绑定 + RTX 4070 Ti 异构分流）。</p>
-        </div>
-
-        <div class="tl-item secondary">
-          <div class="tl-head">
-            <span class="tl-title" data-i18n="tl2_title">3D Academy（菲律宾宿务）· 中文学生支持（全英文国际团队协作）</span>
-            <span class="tl-date">2026.06 – 2026.08</span>
-          </div>
-          <p class="tl-desc" data-i18n="tl2_desc">在全英文国际化教学与运营环境中衔接中文学员、外教团队与校方管理，具备独立英文工作沟通与快速事务闭环能力（英语雅思 6.0）。</p>
-        </div>
-
-        <div class="tl-item secondary">
-          <div class="tl-head">
-            <span class="tl-title" data-i18n="tl3_title">高中物理与物理竞赛教师 · 结构化建模与表达训练</span>
-            <span class="tl-date">2024.04 – 2026.06</span>
-          </div>
-          <p class="tl-desc" data-i18n="tl3_desc">两年+ 系统物理课程教学与高难度物理图景拆解，锤炼出将复杂物理模型与软件架构清晰传达给跨背景合作者的能力。</p>
-        </div>
-
-        <div class="tl-item secondary">
-          <div class="tl-head">
-            <span class="tl-title" data-i18n="tl4_title">燕山大学（Yanshan University）· 应用物理学（理学学士）</span>
-            <span class="tl-date">2019.09 – 2023.06</span>
-          </div>
-          <p class="tl-desc" data-i18n="tl4_desc">主修量子力学、统计物理、电动力学、固体物理与计算物理基础。</p>
-        </div>
-      </div>
-
-      <div class="grid-3" style="margin-top: 20px;">
-        <div class="card stack-card">
-          <h3 data-i18n="st1_title">自旋仿真与开放量子系统</h3>
-          <div class="tag-row">
-            <span class="chip cobalt">QuTiP (Lindblad)</span>
-            <span class="chip cobalt">PyCCE (CCE-2/3)</span>
-            <span class="chip cobalt">CPMG / DD</span>
-            <span class="chip">ZEFOZ Solver</span>
-            <span class="chip">Spin–Phonon PAF</span>
-            <span class="chip">NumPy / SciPy</span>
-          </div>
-        </div>
-        <div class="card stack-card">
-          <h3 data-i18n="st2_title">相对论电子结构与第一性原理</h3>
-          <div class="tag-row">
-            <span class="chip">ORCA 6.1.1 (DKH2/X2C)</span>
-            <span class="chip">SA-CASSCF / NEVPT2</span>
-            <span class="chip">SINGLE_ANISO</span>
-            <span class="chip">EPRNMR</span>
-            <span class="chip">Gaussian 16</span>
-            <span class="chip">Psi4 / Multiwfn / xTB</span>
-          </div>
-        </div>
-        <div class="card stack-card">
-          <h3 data-i18n="st3_title">AI4S 软件工程与集群运维</h3>
-          <div class="tag-row">
-            <span class="chip teal">Python 3.11+</span>
-            <span class="chip teal">Pydantic v2 / pydantic-ai</span>
-            <span class="chip teal">SQLite / SQLModel</span>
-            <span class="chip">Linux / Slurm HPC</span>
-            <span class="chip">pytest / ruff / mypy</span>
-            <span class="chip">Git / SHA-256 SSOT</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div data-i18n="footer_copy">© 2026 钱昌天 (Changtian Qian) · Department of Physics, Capital Normal University · Beijing, China</div>
+    <footer class="site-footer">
+      <div data-i18n="footer_copy">© 2026 钱昌天 (Changtian Qian) · 首都师范大学物理系 · 北京</div>
       <div class="footer-links">
-        <a href="mailto:qianchangdtw@gmail.com">qianchangdtw@gmail.com</a>
+        <a href="mailto:qianchangdtw@gmail.com">Email</a>
         <a href="https://github.com/QIANCHANGKING" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://orcid.org/0009-0005-2464-3814" target="_blank" rel="noopener noreferrer">ORCID</a>
       </div>
-    </div>
-  </footer>
+    </footer>
 
-  <!-- In-Page Technical Note Modal -->
-  <div id="noteModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-dialog">
-      <button type="button" id="modalClose" class="modal-close" aria-label="Close">×</button>
-      <div id="modalMeta" class="modal-meta"></div>
-      <h3 id="modalTitle" class="modal-title"></h3>
-      <div id="modalBody" class="modal-body"></div>
-    </div>
-  </div>
+  </main>
 
   <script>
-  (function () {
-    "use strict";
+    (function () {
+      "use strict";
 
-    const I18N = {
-      zh: {
-        page_title: "钱昌天 (Changtian Qian) | 自旋量子比特仿真 · 规则约束 AI 科研自动化",
-        nav_brand: "钱昌天 · Changtian Qian",
-        nav_research: "研究方向",
-        nav_software: "开源系统",
-        nav_pubs: "论文成果",
-        nav_notes: "技术笔记",
-        nav_bg: "背景",
-        hero_status: "首都师范大学物理系 · 原子与分子物理硕士在读 · 北京（导师支持线下科研实习 3–4 天/周）",
-        hero_name: "钱昌天（Changtian Qian）",
-        hero_role: '<span class="c-cobalt">自旋量子比特与开放量子系统仿真</span> × <span class="c-teal">规则约束 AI 科研自动化</span>',
-        hero_bio: '聚焦两条相互咬合的技术主线：一是基于全电子相对论多参考态计算与开放量子系统求解器（<code>ORCA 6.1.1</code> / <code>PyCCE</code> / <code>QuTiP</code> / <code>ZEFOZ</code>）研究强旋轨耦合自旋哈密顿量、退相干与动力学解耦；二是构建声明式规则约束、断点续跑与数值防幻觉的自动化科研平台（<code>QuantumChem AI v0.2.0</code>，MIT 开源，已投稿 <em>CPC</em>），其核心编排架构可直接服务于自动化量子测控与实验工作流。',
-        cta_software: "查看 QuantumChem AI v0.2.0",
-        cta_pubs: "论文与仿真成果",
-        kpi_1: "<strong>216 Slurm 作业</strong> / 168/169 完成<br />29 次自主容错修复 · 0 人工卡死",
-        kpi_2: "<strong>100% 数值幻觉阻断</strong><br />AST 门禁 0/83 元素硬编码 · 142 单测",
-        kpi_3: "<strong>CPMG (N=128) T₂ 延寿</strong><br />THF 1,806 核浴 (n=0.80) · 气相 2.84 ms",
-        kpi_4: "<strong>ZEFOZ 抗噪钟点求解</strong><br />QuTiP 4 K 保真度 0.9900 @ 1 ms",
-        sec1_eyebrow: "01 · Research & Engineering Pillars",
-        sec1_title: "核心研究与工程方向",
-        sec1_sub: "以第一性原理物理建模为底座，用严格软件工程方法消除科学计算与自动化实验中的不确定性",
-        p1_tag: "PILLAR 01 · SPIN PHYSICS & OPEN QUANTUM SYSTEMS",
-        p1_title: "强 SOC 自旋量子比特与开放量子系统仿真",
-        p1_li1: "<strong>有效自旋哈密顿量提取</strong>：使用全电子 <code>DKH2 / DLU-X2C</code> <code>SA-CASSCF/SC-NEVPT2</code> + <code>SINGLE_ANISO</code> / <code>EPRNMR</code>，系统提取非均匀 <em>g</em>-张量、超精细耦合张量 <code>A</code>、核电四极张量 <code>EFG</code> 与自旋–声子导数。",
-        p1_li2: "<strong>核自旋浴退相干与动力学解耦</strong>：构建 <code>PyCCE</code>（CCE-2/3）千核级自旋浴模型，量化 CPMG 脉冲序列（<em>N</em> = 1–128）退相干延寿效应及同位素/抗衡离子噪声源贡献。",
-        p1_li3: "<strong>门保真度、抗噪甜点与弛豫建模</strong>：采用 <code>QuTiP</code> Lindblad 主方程评估 4 K 存储/切换保真度，实现 2,048 维球面 <code>ZEFOZ</code> 钟点跃迁搜索与 Eckart 框架全谱自旋–声子弛豫 <em>T</em><sub>1</sub>(<em>T</em>) 计算。",
-        p1_note: "<strong>方法可迁移性：</strong>有效自旋哈密顿量、非均匀 <em>g</em>-张量调控、时间关联退相位与动力学解耦（DD / RB）在底层数学与数值工具链上可直接对接半导体量子点（Ge/Si、InAs/InSb）自旋比特仿真。",
-        p2_tag: "PILLAR 02 · RULE-GOVERNED SCIENTIFIC AUTOMATION",
-        p2_title: "规则约束 AI4S 工作流与自动化测控软件架构",
-        p2_li1: "<strong>确定性规则引擎与静态护栏</strong>：将物理与安全边界抽象为声明式 YAML 规则表与 <code>Pydantic v2</code> 强类型契约，配合持续 AST 静态门禁杜绝核心代码散落经验硬编码。",
-        p2_li2: "<strong>幂等状态机与多后端插件解耦</strong>：基于 <code>SQLite</code> 断点续跑状态机（<code>S0–S7</code>）与 <code>Program / Runner</code> 插件注册表，统一封装商业与开源求解器并内置 Custodian 自愈及真异常安全熔断（fail-safe）。",
-        p2_li3: "<strong>单位感知数值溯源防幻觉</strong>：在 LLM 报告层挂载 <code>@agent.output_validator</code>（<code>verify_grounded_numbers</code>），递归绑定原始 JSON/HDF5 数据并支持单位等价换算，严格禁止模型捏造任何科学数字。",
-        p2_note: "<strong>自动化实验平移价值：</strong>底层实时控制交由硬件快环（FPGA/AWG 微秒级），Python 编排层负责外环自动调谐、栅压/磁场安全上限表、断点续测、<code>MockRunner</code> 离线 CI 与拟合结果防幻觉汇总。",
-        sec2_eyebrow: "02 · Open-Source Flagship System",
-        sec2_title: "QuantumChem AI v0.2.0 — 规则约束多后端科研自动化平台",
-        sec2_sub: "MIT 开源 · 已投稿 Elsevier Computer Physics Communications (2026-12) · 点击切换视角与架构节点",
-        arch_tab_qc: "当前实现 · 量子化学 (CPC)",
-        arch_tab_exp: "架构抽象 · 自动化量子测量外环",
-        arch_hint: "点击下方任意阶段查看设计细节",
-        arch_principle: "核心原则：<strong>LLM 仅做语义规划与有据解读，绝不绕过规则校验，绝不生成无源数值。</strong>",
-        bm1_k: "CLUSTER THROUGHPUT & RECOVERY",
-        bm1_d: "8 团簇 216 个 Slurm 作业、29 次自主修复、0 人工卡死；实验光电子能谱 VDE MAE 0.2109 eV，ADE 0.1895 eV；唯一失败项 Al₁₂Cu⁻ 鞍点安全熔断。",
-        bm2_k: "INVARIANT GEOMETRY DEDUPLICATION",
-        bm2_d: "12 池 1,849 对异构体（含 Oₕ Au₃₈）0 浪费作业；特征谱预筛提速 5.03×，11 标准池快于 pymatgen Genetic 24.22×，95 次真实合并 0 误合并。",
-        bm3_k: "CROSS-BACKEND & ANTI-HALLUCINATION",
-        bm3_d: "ORCA 6.1.1（MAE 0.00162）与开源 BSD-3 Psi4（|ΔE_b| ≤ 0.00014 eV/atom）高精度对齐 Gaussian 16；中英规划 50/50，对抗违规拦截 30/30，幻觉数字阻断 40/40。",
-        sec3_eyebrow: "03 · Publications, Manuscripts & Toolkits",
-        sec3_title: "代表性论文、开源软件与仿真资产",
-        sec3_sub: "按真实投稿与归档状态严谨列示，所有指标均对应可审计代码或单源真相数据（SSOT）",
-        filter_all: "全部 (5)",
-        filter_spin: "自旋与相对论物理 (4)",
-        filter_ai4s: "AI4S 与科研软件 (1)",
-        pub1_status: "Submitted · Computer Physics Communications (Dec 2026)",
-        pub1_role: "Sole & Corresponding Author",
-        pub1_desc: "提出声明式 YAML 规则引擎 + AST 静态零硬编码门禁（83 个 Python 文件 0 元素分支）、三阶段不变量异构体去重（距离特征谱 + Hoffman–Wielandt 门控，12 池 F₁ = 1.0000）、SQLite S0–S7 幂等状态机、Gaussian/ORCA/Psi4 多后端解耦及单位感知数值防幻觉校验器（40/40 阻断）。完成 216 个 Slurm 作业 99.41% 无人值守收敛与 142 项离线单测。",
-        pub2_status: "Under Review · J. Phys. Chem. A (Transferred from JACS)",
-        pub2_role: "First Author",
-        pub2_desc: "采用全电子 DKH2 / DLU-X2C SA-CASSCF/SC-NEVPT2 + SINGLE_ANISO 与全绘景变换（PictureChange 2）EPRNMR 建立重镧系 Ln@Au₅⁰/⁻（Tb–Yb）三区相对论耦合机制：揭示 open4 拓扑 2.3–8.3× 共价晶场增强（Er U_calc = 258.34 cm⁻¹，Dy 139.65 cm⁻¹）及 TmAu₅⁻ Kramers 保护势垒（312.00 cm⁻¹）；提出 4f 静默 Yb@Au₅ 笼中心 S=1/2 自旋比特（g_iso = 1.9345，流形分离 4.39 eV 隔离能隙，对称选律分辨 A″ 禁戒与面内 A₁ 模 |∂g/∂Q| = 0.048–0.123 Å⁻¹，¹⁹⁷Au 超精细分辨及 689.0 → 508.5 nm 光磁双工读出）。",
-        pub3_status: "Archived Simulation Toolkit & SSOT Dataset (Dec 2026)",
-        pub3_role: "Sole Developer & Researcher",
-        pub3_title: "Open Quantum System Spin-Dynamics Suite: PyCCE CPMG Decoherence, 2048-Dim ZEFOZ Clock Transitions & QuTiP Nuclear Memory",
-        pub3_desc: "自研开放量子系统与自旋动力学仿真流水线（含 500 文件 SHA-256 指纹校验与 30/30 pytest 回归测试）：完成 1,806–1,943 核自旋浴 PyCCE（CCE-2/3）CPMG 动力学解耦延寿（THF 构型 34.90 → 2,705.86 µs @ N=128, n=0.80；气相达 2,841.63 µs 触及 n=0.30 下界；量化抗衡离子质子噪声拖累）、2,048 维/48 维球面 ZEFOZ 钟点跃迁搜索（主钟跃迁 602.45 MHz @ 62.64 mT，曲率 0.00357 MHz/mT²，最低曲率达 0.0012 MHz/mT²）、Eckart PAF 自旋–声子 T₁（2 K 364.0 s / 4 K 25.42 s）及 QuTiP 4 K Lindblad 核存储保真度相图（50 ns 绝热抑制 39.0% EFG 重排泄漏，¹⁷³Yb @ 1 ms F = 0.9900）。",
-        pub4_status: "Manuscript Ready for Submission · Target Angew. Chem. Int. Ed.",
-        pub4_role: "Sole First Author",
-        pub4_desc: "基于标量相对论 PBE0-D3(BJ)/def2-TZVP 完成 41 个经频率与波函数稳定性双重核验的驻点与 10 个规范基态，整合 2D/3D SAMO 投影、多维电荷互证、五泛函基准及全覆盖 TD-DFT（N_states = 80–180）。",
-        pub5_status: "Manuscript Ready for Submission · Target Angew. Chem. Int. Ed.",
-        pub5_role: "Second Author",
-        pub5_desc: "系统刻画轻中镧系 La–Gd@Au₅ 离域超原子壳层与局域 4f 电子解耦刚性相图及其拓扑/价态破缺边界。",
-        sec4_eyebrow: "04 · Technical Notes",
-        sec4_title: "工程与物理方法笔记",
-        sec4_sub: "记录科研自动化防幻觉设计与开放量子系统数值仿真中的关键坑点与工程取舍",
-        n1_meta: "AI4S ENGINEERING · GUARDRAILS",
-        n1_title: "为什么科研 Agent 必须“零幻觉、零硬编码”：从 QuantumChem AI 到自动化测控的工程护栏",
-        n1_desc: "科学自动化最危险的不是算得慢，而是静默报错、参数越界与大模型捏造数字。本文拆解 YAML 规则表、AST 静态门禁、快慢环解耦与单位感知 verify_grounded_numbers 的设计逻辑。",
-        n2_meta: "OPEN QUANTUM SYSTEMS · SPIN DYNAMICS",
-        n2_title: "开放量子系统自旋仿真笔记：g-张量提取、PyCCE 动力学解耦与 QuTiP 保真度",
-        n2_desc: "总结从全电子 DLU-X2C 参数提取到 PyCCE 核自旋浴 CPMG 拟合边界（拉伸指数 n 调制）、2048 维 ZEFOZ 搜索及 QuTiP Lindblad 氧化还原泄漏抑制的数值验证实践。",
-        read_note: "阅读全文 ↗",
-        sec5_eyebrow: "05 · Education, Experience & Stack",
-        sec5_title: "教育背景、经历与技术栈",
-        sec5_sub: "扎实的物理直觉 + 可落地的科研工程能力 + 清晰的中英双语跨学科沟通表达",
-        tl1_title: "首都师范大学（Capital Normal University）· 原子与分子物理（硕士在读）",
-        tl1_desc: "研究方向：相对论多参考态量子化学、分子自旋量子比特与开放量子系统仿真、规则约束 AI4S 自动化科研平台。维护多节点 Linux / Slurm 异构计算生产护栏（48 物理核绑定 + RTX 4070 Ti 异构分流）。",
-        tl2_title: "3D Academy（菲律宾宿务）· 中文学生支持（全英文国际团队协作）",
-        tl2_desc: "在全英文国际化教学与运营环境中衔接中文学员、外教团队与校方管理，具备独立英文工作沟通与快速事务闭环能力（英语雅思 6.0）。",
-        tl3_title: "高中物理与物理竞赛教师 · 结构化建模与表达训练",
-        tl3_desc: "两年+ 系统物理课程教学与高难度物理图景拆解，锤炼出将复杂物理模型与软件架构清晰传达给跨背景合作者的能力。",
-        tl4_title: "燕山大学（Yanshan University）· 应用物理学（理学学士）",
-        tl4_desc: "主修量子力学、统计物理、电动力学、固体物理与计算物理基础。",
-        st1_title: "自旋仿真与开放量子系统",
-        st2_title: "相对论电子结构与第一性原理",
-        st3_title: "AI4S 软件工程与集群运维",
-        footer_copy: "© 2026 钱昌天 (Changtian Qian) · 首都师范大学物理系 · 北京"
-      },
-      en: {
-        page_title: "Changtian Qian | Spin-Qubit Simulation & Rule-Governed AI4S",
-        nav_brand: "Changtian Qian",
-        nav_research: "Research",
-        nav_software: "Software",
-        nav_pubs: "Publications",
-        nav_notes: "Notes",
-        nav_bg: "Background",
-        hero_status: "M.S. Student in Atomic & Molecular Physics, Capital Normal University · Beijing (Available 3–4 days/wk onsite)",
-        hero_name: "Changtian Qian (钱昌天)",
-        hero_role: '<span class="c-cobalt">Spin-Qubit &amp; Open Quantum System Simulation</span> × <span class="c-teal">Rule-Governed Scientific Automation</span>',
-        hero_bio: 'My work bridges two tightly coupled domains: (1) relativistic multireference spin-Hamiltonian extraction and open-quantum-system dynamics (<code>ORCA 6.1.1</code>, <code>PyCCE</code>, <code>QuTiP</code>, <code>ZEFOZ</code>) for strong-SOC spin qubits and dynamical decoupling; and (2) deterministic, fail-safe scientific automation (<code>QuantumChem AI v0.2.0</code>, MIT, submitted to <em>CPC</em>), whose rule engine, state machine, and numerical grounding architecture transfer directly to outer-loop automated quantum measurement.',
-        cta_software: "Explore QuantumChem AI v0.2.0",
-        cta_pubs: "Publications & Toolkits",
-        kpi_1: "<strong>216 Slurm Jobs</strong> / 168/169 Done<br />29 Autonomous Recoveries · 0 Stalls",
-        kpi_2: "<strong>100% Hallucination Blocking</strong><br />0/83 Hardcoded Elements · 142 Tests",
-        kpi_3: "<strong>CPMG (N=128) T₂ Extension</strong><br />1,806-Spin THF Bath (n=0.80) · Gas 2.84 ms",
-        kpi_4: "<strong>ZEFOZ Clock Transitions</strong><br />QuTiP 4 K Fidelity 0.9900 @ 1 ms",
-        sec1_eyebrow: "01 · Research & Engineering Pillars",
-        sec1_title: "Core Research & Engineering Pillars",
-        sec1_sub: "First-principles spin physics paired with strict software-engineering guardrails for reproducible science",
-        p1_tag: "PILLAR 01 · SPIN PHYSICS & OPEN QUANTUM SYSTEMS",
-        p1_title: "Strong-SOC Spin-Qubit & Open-Quantum-System Simulation",
-        p1_li1: "<strong>Effective Spin Hamiltonians</strong>: All-electron <code>DKH2 / DLU-X2C</code> <code>SA-CASSCF/SC-NEVPT2</code> + <code>SINGLE_ANISO</code> / <code>EPRNMR</code> for inhomogeneous <em>g</em>-tensors, hyperfine tensors <code>A</code>, nuclear quadrupole <code>EFG</code> tensors, and spin–phonon derivatives.",
-        p1_li2: "<strong>Nuclear-Bath Decoherence &amp; Dynamical Decoupling</strong>: Thousand-spin <code>PyCCE</code> (CCE-2/3) bath modeling quantifying CPMG (<em>N</em> = 1–128) coherence extension and isotopic / counterion proton noise sources.",
-        p1_li3: "<strong>Fidelity, Sweet Spots &amp; Relaxation</strong>: <code>QuTiP</code> Lindblad master-equation fidelity maps at 4 K, 2,048-dim spherical <code>ZEFOZ</code> clock-transition searches, and Eckart-frame spin–phonon <em>T</em><sub>1</sub>(<em>T</em>) calculations.",
-        p1_note: "<strong>Cross-Platform Transferability:</strong> The underlying effective-Hamiltonian, inhomogeneous <em>g</em>-tensor, time-correlated dephasing, and dynamical decoupling (DD / RB) numerical toolset transfers cleanly to semiconductor quantum-dot spin qubits (Ge/Si, InAs/InSb).",
-        p2_tag: "PILLAR 02 · RULE-GOVERNED SCIENTIFIC AUTOMATION",
-        p2_title: "Rule-Governed AI4S & Automated Measurement Architecture",
-        p2_li1: "<strong>Declarative Rules &amp; Static Guardrails</strong>: Encodes physical and operational bounds in auditable YAML tables and typed <code>Pydantic v2</code> schemas, enforced by continuous AST gates eliminating scattered magic numbers.",
-        p2_li2: "<strong>Idempotent FSM &amp; Plugin Decoupling</strong>: <code>SQLite</code> resumable state machine (<code>S0–S7</code>) and <code>Program / Runner</code> plugin registries supporting commercial and open-source backends with Custodian auto-recovery and fail-safe escalation.",
-        p2_li3: "<strong>Unit-Aware Numerical Grounding</strong>: Attaches <code>@agent.output_validator</code> (<code>verify_grounded_numbers</code>) to LLM reporting, recursively binding structured JSON/HDF5 values with unit-conversion equivalence to block fabricated numbers.",
-        p2_note: "<strong>Portability to Automated Quantum Measurement:</strong> Real-time microsecond loops remain on FPGA/AWG hardware, while this Python outer loop handles safe gate/field bounds, resumable sweeps, <code>MockRunner</code> offline CI, and hallucination-free fit summaries.",
-        sec2_eyebrow: "02 · Open-Source Flagship System",
-        sec2_title: "QuantumChem AI v0.2.0 — Rule-Governed Multi-Backend Platform",
-        sec2_sub: "MIT License · Submitted to Elsevier Computer Physics Communications (Dec 2026) · Toggle views & inspect stages",
-        arch_tab_qc: "Current · Quantum Chemistry (CPC)",
-        arch_tab_exp: "Portable Pattern · Automated Measurement Loop",
-        arch_hint: "Click any stage below to inspect details",
-        arch_principle: "Core Invariant: <strong>LLMs handle semantic planning and grounded interpretation only—never bypassing rules or inventing numbers.</strong>",
-        bm1_k: "CLUSTER THROUGHPUT & RECOVERY",
-        bm1_d: "168/169 completed across 8 clusters (216 Slurm jobs), 29 autonomous recoveries, 0 manual stalls; gas-phase PES VDE MAE 0.2109 eV, ADE 0.1895 eV; sole failure cleanly halted on an excited saddle point.",
-        bm2_k: "INVARIANT GEOMETRY DEDUPLICATION",
-        bm2_d: "F₁ = 1.0000 with 0 wasted DFT jobs across 12 pools (1,849 isomer pairs incl. Oₕ Au₃₈); 5.03× eigenspectrum pre-screen speedup, 24.22× faster than pymatgen Genetic on 11 standard pools, 0/95 false merges.",
-        bm3_k: "CROSS-BACKEND & ANTI-HALLUCINATION",
-        bm3_d: "Cross-solver binding-energy agreement within MAE 0.00162 eV/atom (ORCA 6.1.1) and |ΔE_b| ≤ 0.00014 eV/atom (BSD-3 Psi4) vs. Gaussian 16; 50/50 bilingual planning, 30/30 adversarial rejection, 40/40 hallucination blocking.",
-        sec3_eyebrow: "03 · Publications, Manuscripts & Toolkits",
-        sec3_title: "Selected Manuscripts, Software & Simulation Assets",
-        sec3_sub: "Reported strictly by current submission or archive status, backed by auditable code and SSOT data",
-        filter_all: "All (5)",
-        filter_spin: "Spin & Relativistic Physics (4)",
-        filter_ai4s: "AI4S & Scientific Software (1)",
-        pub1_status: "Submitted · Computer Physics Communications (Dec 2026)",
-        pub1_role: "Sole & Corresponding Author",
-        pub1_desc: "Introduces a declarative YAML rule engine with AST zero-hardcoding gates (0 element branches across 83 Python files), 3-stage invariant deduplication (distance eigenspectra + Hoffman–Wielandt fallback, F₁ = 1.0000 across 12 pools), SQLite S0–S7 idempotent FSM, Gaussian/ORCA/Psi4 plugin decoupling, and unit-aware numerical grounding (40/40 blocking). Verified over 216 Slurm jobs (99.41% completion) and 142 offline tests.",
-        pub2_status: "Under Review · J. Phys. Chem. A (Transferred from JACS)",
-        pub2_role: "First Author",
-        pub2_desc: "Uses all-electron DKH2 / DLU-X2C SA-CASSCF/SC-NEVPT2 + SINGLE_ANISO and full PictureChange-2 EPRNMR across heavy-lanthanide Ln@Au₅⁰/⁻ (Tb–Yb): demonstrates 2.3–8.3× covalent crystal-field amplification in open4 over bent3 rings (Er U_calc = 258.34 cm⁻¹, Dy 139.65 cm⁻¹), Kramers-protected TmAu₅⁻ (312.00 cm⁻¹), and a 4f-silent Yb@Au₅ S=1/2 spin qubit (g_iso = 1.9345, 4.39 eV manifold-separated 4f gap, symmetry-resolved A″-forbidden vs. in-plane A₁ |∂g/∂Q| = 0.048–0.123 Å⁻¹, resolved ¹⁹⁷Au hyperfine couplings, and 689.0 → 508.5 nm duplex readout).",
-        pub3_status: "Archived Simulation Toolkit & SSOT Dataset (Dec 2026)",
-        pub3_role: "Sole Developer & Researcher",
-        pub3_title: "Open Quantum System Spin-Dynamics Suite: PyCCE CPMG Decoherence, 2048-Dim ZEFOZ Clock Transitions & QuTiP Nuclear Memory",
-        pub3_desc: "Self-contained open-quantum-system simulation suite (500-file SHA-256 registry, 30/30 pytest): 1,806–1,943-spin nuclear-bath PyCCE (CCE-2/3) CPMG scaling (THF 34.90 → 2,705.86 µs at N=128, n=0.80; gas phase 2,841.63 µs at n=0.30 fit bound; quantifying counterion proton noise), 2,048-dim / 48-dim spherical ZEFOZ clock-transition search (strongest-dipole clock at 602.45 MHz / 62.64 mT, curvature 0.00357 MHz/mT², min curvature 0.0012 MHz/mT²), Eckart PAF spin–phonon T₁ (364.0 s at 2 K, 25.42 s at 4 K), and QuTiP 4 K Lindblad nuclear memory phase diagrams (50 ns adiabatic ramp eliminates 39.0% EFG leakage; ¹⁷³Yb F = 0.9900 at 1 ms).",
-        pub4_status: "Manuscript Ready for Submission · Target Angew. Chem. Int. Ed.",
-        pub4_role: "Sole First Author",
-        pub4_desc: "Scalar-relativistic PBE0-D3(BJ)/def2-TZVP benchmark covering 41 frequency- and stability-verified stationary points and 10 canonical ground states, integrating 2D/3D SAMO projections, multi-scheme charge cross-checks, and TD-DFT (N_states = 80–180).",
-        pub5_status: "Manuscript Ready for Submission · Target Angew. Chem. Int. Ed.",
-        pub5_role: "Second Author",
-        pub5_desc: "Characterizes electronic structural rigidity and localized-4f / delocalized-shell decoupling limits across light-to-mid lanthanide La–Gd@Au₅ superatoms.",
-        sec4_eyebrow: "04 · Technical Notes",
-        sec4_title: "Engineering & Physics Notes",
-        sec4_sub: "Design trade-offs and numerical caveats from building rule-governed AI4S tools and open-quantum-system simulations",
-        n1_meta: "AI4S ENGINEERING · GUARDRAILS",
-        n1_title: "Why Scientific Agents Must Enforce Zero-Hallucination & Zero-Hardcoding Guardrails",
-        n1_desc: "In automated science, silent parameter violations and fabricated summary numbers are far worse than slow runs. Notes on YAML bounds, AST gates, fast/slow loop separation, and unit-aware grounding.",
-        n2_meta: "OPEN QUANTUM SYSTEMS · SPIN DYNAMICS",
-        n2_title: "Notes on Open-Quantum-System Spin Simulation: g-Tensors, PyCCE CPMG & QuTiP Fidelity",
-        n2_desc: "Practical takeaways from connecting all-electron DLU-X2C spin Hamiltonians to PyCCE stretched-exponential CPMG fits, 2,048-dim ZEFOZ searches, and QuTiP Lindblad leakage suppression.",
-        read_note: "Read Note ↗",
-        sec5_eyebrow: "05 · Education, Experience & Stack",
-        sec5_title: "Education, Experience & Technical Stack",
-        sec5_sub: "Physics-first modeling, production-tested scientific software engineering, and clear bilingual communication",
-        tl1_title: "Capital Normal University · M.S. in Atomic & Molecular Physics",
-        tl1_desc: "Research in relativistic multireference quantum chemistry, molecular spin qubits, open quantum systems, and rule-governed AI4S workflows. Maintains multi-node Linux/Slurm heterogeneous HPC guardrails (48 physical cores + RTX 4070 Ti routing).",
-        tl2_title: "3D Academy (Cebu, Philippines) · Chinese Student Support",
-        tl2_desc: "Coordinated cross-cultural communication and operations between Mandarin-speaking learners, international faculty, and administration in an English-first environment (IELTS 6.0).",
-        tl3_title: "High School Physics & Olympiad Educator · Structured Scientific Communication",
-        tl3_desc: "2+ years decomposing complex physical models into clear mental frameworks—a skill that directly strengthens interdisciplinary collaboration across theory and software.",
-        tl4_title: "Yanshan University · B.S. in Applied Physics",
-        tl4_desc: "Coursework in quantum mechanics, statistical mechanics, electrodynamics, solid-state physics, and computational physics.",
-        st1_title: "Spin & Open Quantum Systems",
-        st2_title: "Relativistic Electronic Structure",
-        st3_title: "AI4S Engineering & HPC",
-        footer_copy: "© 2026 Changtian Qian · Department of Physics, Capital Normal University · Beijing, China"
+      const I18N = {
+        zh: {
+          page_title: "钱昌天 (Changtian Qian) | 首都师范大学物理系",
+          nav_brand: "钱昌天 · Changtian Qian",
+          nav_research: "研究方向",
+          nav_pubs: "论文与软件",
+          nav_bg: "背景与工具",
+          profile_name: "钱昌天（Changtian Qian）",
+          profile_affil: "首都师范大学物理系 · 原子与分子物理硕士一年级在读（2026.09 – 2029.06）· 北京",
+          profile_bio: "主要从事强旋轨耦合稀土团簇（<code>Ln@Au<sub>5</sub> / Ln@Au<sub>5</sub><sup>−</sup></code>）的相对论电子结构与分子磁性计算，以及原子团簇自动化第一性原理计算程序 <code>QuantumChem AI</code>（<code>v0.2.0</code>，MIT 开源）的开发。近期也开始初步调研开放量子系统的核自旋浴退相干与自旋弛豫仿真（<code>PyCCE</code> / <code>QuTiP</code>）。",
+          sec_research: "研究方向",
+          r1_title: "强旋轨耦合体系与分子磁性计算",
+          r1_desc: "使用 <code>ORCA 6.1.1</code> 全电子相对论 <code>DKH2 / DLU-X2C</code>（<code>SA-CASSCF / SC-NEVPT2</code> + <code>SINGLE_ANISO</code> / <code>EPRNMR</code>）计算重镧系团簇 <code>Ln@Au<sub>5</sub> / Ln@Au<sub>5</sub><sup>−</sup></code> 的晶场分裂、磁各向异性、<i>g</i> 张量与超精细耦合，关注相对论算符修正（<code>PictureChange 2</code>）及对称性允许的自旋–振动耦合。",
+          r2_title: "原子团簇自动化第一性原理计算程序",
+          r2_desc: "围绕团簇高通量计算中的实际瓶颈，开发 <code>QuantumChem AI v0.2.0</code>：结合原子间距矩阵本征值预筛（Hoffman–Wielandt 下界）与惯量主轴 Kabsch 对齐实现对称性与手性无关的异构体去重（<i>N</i> ≤ 64），按周期表物理属性配置基组/赝势与自适应自旋扫描，统一调用 <code>Gaussian 16</code>、<code>ORCA 6.1.1</code> 与 <code>Psi4 1.9.1</code> 并支持 Slurm 断点续算。",
+          sec_pubs: "论文与开源软件",
+          p1_status: "已投稿 · Computer Physics Communications (2026-12-21)",
+          p1_role: "独立作者 / 通讯作者",
+          p1_desc: "由 <code>v0.1.0</code> 升级至 <code>v0.2.0</code>（MIT 开源，142 项离线单元测试）。在 8 个气相团簇（<code>PBE0-D3BJ/def2-TZVP</code>）上对照实验光电子能谱，VDE 平均误差 0.2109 eV（<i>n</i> = 7）、ADE 0.1895 eV（<i>n</i> = 6）；12 组去重基准集（1,849 对）零误判，11 组标准集较 <code>pymatgen</code> 遗传匹配快 24.22×，本征值预筛提速 5.03×，真实搜索池 0/95 误合并并节省约 56% 冗余 DFT 计算；结合能偏差 <code>ORCA 6.1.1</code> 0.00162、<code>Psi4 1.9.1</code> ≤ 0.00014 eV/atom；216 次 Slurm 作业完成 168/169（自动修复 29 次）。",
+          p1_gh: "GitHub (v0.2.0) ↗",
+          p1_zen: "Zenodo (v0.1.0 归档) ↗",
+          p2_status: "在审 · J. Phys. Chem. A（由 JACS 转投）",
+          p2_role: "第一作者",
+          p2_desc: "采用全电子 <code>DKH2 / DLU-X2C</code>（<code>SA-CASSCF / SC-NEVPT2 + SINGLE_ANISO + EPRNMR</code>）研究重镧系 <code>Ln@Au<sub>5</sub> / Ln@Au<sub>5</sub><sup>−</sup></code>（Tb–Yb）：揭示 <code>open4</code> 拓扑相对点电荷模型的 2.3–8.3× 共价晶场增强（Er 258.34 cm<sup>−1</sup> / 371.7 K，Dy 139.65 cm<sup>−1</sup>）及 TmAu<sub>5</sub><sup>−</sup> 势垒 312.00 cm<sup>−1</sup>；<code>Yb@Au<sub>5</sub></code> 全电子 <i>g</i> 张量 [1.9026, 1.9471, 1.9476]（<i>g</i><sub>iso</sub> = 1.9345，与 Ba@Au<sub>5</sub> 差 0.0006），流形分离 4f<sup>14</sup>–4f<sup>13</sup> 能隙 4.39 eV，完整相对论算符修正（<code>PictureChange 2</code>）使重原子 |<i>A</i><sub>iso</sub>| 上调 20–35%，<i>σ</i><sub>h</sub> 对称允许面内 <i>A</i><sub>1</sub> 模 |∂<i>g</i>/∂<i>Q</i>| = 0.048–0.123 Å<sup>−1</sup>（氧化还原开关 689.0 → 508.5 nm）。",
+          p3_status: "已完稿待投 · 目标 Angew. Chem. Int. Ed.",
+          p3_role: "唯一第一作者",
+          p3_desc: "基于标量相对论 <code>PBE0-D3BJ/def2-TZVP</code> 完成 41 个经频率与波函数稳定性核验的驻点与 10 个规范基态，系统分析重镧系超原子壳层持续性、自旋竞争与价态开关机制。",
+          p4_status: "已完稿待投 · 目标 Angew. Chem. Int. Ed.",
+          p4_role: "第二作者",
+          p4_desc: "系统刻画轻中镧系 <code>La–Gd@Au<sub>5</sub></code> 离域超原子壳层与局域 4f 电子的解耦刚性相图及其拓扑/价态破缺边界。",
+          p5_status: "在研 · 初步探索",
+          p5_role: "研一后续方向",
+          p5_title: "配体保护稀土超原子的退相干与自旋弛豫建模",
+          p5_desc: "初步尝试将 <code>ORCA</code> 计算得到的自旋参数与 <code>PyCCE</code> / <code>QuTiP</code> 相结合，调研 <code>[Ln@Au<sub>5</sub>L<sub>2</sub>] / [Ln@Au<sub>5</sub>L<sub>2</sub>]<sup>−</sup></code> 体系中的核自旋浴退相干与自旋–声子弛豫规律，相关模型与数值细节仍在验证中。",
+          sec_bg: "背景与常用工具",
+          cv1: "<strong>首都师范大学</strong> · 物理系，原子与分子物理（硕士在读）",
+          cv2: "<strong>3D Academy（菲律宾宿务）</strong> · 中文学生支持（全英文国际团队协作）",
+          cv3: "<strong>高中物理与物理竞赛教师</strong> · 物理课程体系教学与模型讲解",
+          cv4: "<strong>燕山大学</strong> · 应用物理学（理学学士）",
+          t1_k: "电子结构与磁性",
+          t1_v: "<code>ORCA 6.1.1</code>、<code>Gaussian 16</code>、<code>Psi4 1.9.1</code>、<code>Multiwfn</code>、<code>xTB</code>、<code>ABCluster</code>、<code>SINGLE_ANISO / EPRNMR</code>",
+          t2_k: "科学计算与集群",
+          t2_v: "<code>Python</code>、<code>NumPy / SciPy / ASE / pymatgen</code>、<code>Linux / Slurm</code>",
+          t3_k: "调研拓展与语言",
+          t3_v: "<code>PyCCE / QuTiP</code>（初步调研与算例尝试）；英语雅思 6.0",
+          footer_copy: "© 2026 钱昌天 (Changtian Qian) · 首都师范大学物理系 · 北京"
+        },
+        en: {
+          page_title: "Changtian Qian | Department of Physics, Capital Normal University",
+          nav_brand: "Changtian Qian",
+          nav_research: "Research",
+          nav_pubs: "Publications & Software",
+          nav_bg: "Background & Tools",
+          profile_name: "Changtian Qian (钱昌天)",
+          profile_affil: "M.S. Student in Atomic & Molecular Physics, Capital Normal University (2026.09 – 2029.06) · Beijing, China",
+          profile_bio: "My research focuses on relativistic electronic-structure and molecular-magnetism calculations of strong spin–orbit-coupled lanthanide clusters (<code>Ln@Au<sub>5</sub> / Ln@Au<sub>5</sub><sup>−</sup></code>), and on developing <code>QuantumChem AI</code> (<code>v0.2.0</code>, MIT), an automated first-principles calculation program for atomic clusters. I have also begun preliminary exploration of nuclear-spin-bath decoherence and spin relaxation using <code>PyCCE</code> and <code>QuTiP</code>.",
+          sec_research: "Research Interests",
+          r1_title: "Relativistic Electronic Structure & Molecular Magnetism",
+          r1_desc: "All-electron <code>DKH2 / DLU-X2C</code> calculations in <code>ORCA 6.1.1</code> (<code>SA-CASSCF / SC-NEVPT2</code> + <code>SINGLE_ANISO</code> / <code>EPRNMR</code>) for crystal-field splitting, magnetic anisotropy, <i>g</i>-tensors, and hyperfine couplings in <code>Ln@Au<sub>5</sub> / Ln@Au<sub>5</sub><sup>−</sup></code>, including relativistic operator corrections (<code>PictureChange 2</code>) and symmetry-allowed spin–vibration coupling.",
+          r2_title: "Automated First-Principles Program for Atomic Clusters",
+          r2_desc: "Developing <code>QuantumChem AI v0.2.0</code> to address practical bottlenecks in cluster calculations: symmetry- and chirality-invariant isomer deduplication using distance-matrix eigenvalue pre-screening (Hoffman–Wielandt lower bound) and inertia-axis Kabsch alignment (<i>N</i> ≤ 64), periodic-table basis/ECP and adaptive spin-multiplicity rules, unified <code>Gaussian 16</code> / <code>ORCA 6.1.1</code> / <code>Psi4 1.9.1</code> interfaces, and Slurm checkpoint recovery.",
+          sec_pubs: "Publications & Software",
+          p1_status: "Submitted · Computer Physics Communications (2026-12-21)",
+          p1_role: "Sole & Corresponding Author",
+          p1_desc: "Upgraded from <code>v0.1.0</code> to <code>v0.2.0</code> (MIT license, 142 offline unit tests). Against gas-phase photoelectron spectroscopy across 8 clusters (<code>PBE0-D3BJ/def2-TZVP</code>), MAE is 0.2109 eV for VDE (<i>n</i> = 7) and 0.1895 eV for ADE (<i>n</i> = 6); zero errors across 12 deduplication pools (1,849 pairs), 24.22× faster than <code>pymatgen</code> Genetic on the 11 standard pools, 5.03× eigenvalue pre-filter speedup, 0/95 false merges, and ~56% redundant DFT jobs saved. Binding-energy MAE vs. Gaussian 16 is 0.00162 eV/atom (<code>ORCA 6.1.1</code>) and ≤ 0.00014 eV/atom (<code>Psi4 1.9.1</code>); 168/169 jobs completed across 216 Slurm runs (29 auto-repairs).",
+          p1_gh: "GitHub (v0.2.0) ↗",
+          p1_zen: "Zenodo (v0.1.0 archive) ↗",
+          p2_status: "Under Review · J. Phys. Chem. A (transferred from JACS)",
+          p2_role: "First Author",
+          p2_desc: "All-electron <code>DKH2 / DLU-X2C</code> (<code>SA-CASSCF / SC-NEVPT2 + SINGLE_ANISO + EPRNMR</code>) study of <code>Ln@Au<sub>5</sub> / Ln@Au<sub>5</sub><sup>−</sup></code> (Tb–Yb): reveals 2.3–8.3× covalent crystal-field enhancement in the <code>open4</code> topology relative to point-charge models (Er 258.34 cm<sup>−1</sup> / 371.7 K, Dy 139.65 cm<sup>−1</sup>) and a 312.00 cm<sup>−1</sup> barrier in TmAu<sub>5</sub><sup>−</sup>. In <code>Yb@Au<sub>5</sub></code>, <i>g</i> = [1.9026, 1.9471, 1.9476] (<i>g</i><sub>iso</sub> = 1.9345; 0.0006 from 4f-free Ba@Au<sub>5</sub>), manifold-separated 4f<sup>14</sup>–4f<sup>13</sup> gap is 4.39 eV, full relativistic operator correction (<code>PictureChange 2</code>) shifts heavy-atom |<i>A</i><sub>iso</sub>| up by 20–35%, and symmetry-allowed in-plane <i>A</i><sub>1</sub> modes give |∂<i>g</i>/∂<i>Q</i>| = 0.048–0.123 Å<sup>−1</sup> (689.0 → 508.5 nm duplex switching).",
+          p3_status: "Ready for Submission · Target Angew. Chem. Int. Ed.",
+          p3_role: "Sole First Author",
+          p3_desc: "Scalar-relativistic <code>PBE0-D3BJ/def2-TZVP</code> study covering 41 frequency- and stability-verified stationary points and 10 canonical ground states to examine superatomic shell persistence, spin competition, and charge-state switching.",
+          p4_status: "Ready for Submission · Target Angew. Chem. Int. Ed.",
+          p4_role: "Second Author",
+          p4_desc: "Maps the decoupling rigidity between localized 4f electrons and delocalized superatomic shells across light/mid-lanthanide <code>La–Gd@Au<sub>5</sub></code> clusters and its topological/valence breakdown limits.",
+          p5_status: "In Progress · Exploratory",
+          p5_role: "Follow-up Study",
+          p5_title: "Decoherence and Spin-Relaxation Modeling of Ligand-Protected Lanthanide Superatoms",
+          p5_desc: "Preliminary exploration combining <code>ORCA</code>-derived spin parameters with <code>PyCCE</code> / <code>QuTiP</code> to study nuclear-spin-bath decoherence and spin–phonon relaxation in <code>[Ln@Au<sub>5</sub>L<sub>2</sub>] / [Ln@Au<sub>5</sub>L<sub>2</sub>]<sup>−</sup></code>; model assumptions and numerical details are still being validated.",
+          sec_bg: "Background & Tools",
+          cv1: "<strong>Capital Normal University</strong> · M.S. in Atomic & Molecular Physics, Department of Physics",
+          cv2: "<strong>3D Academy (Cebu, Philippines)</strong> · Chinese Student Support (English-language international team)",
+          cv3: "<strong>High-School Physics & Olympiad Teacher</strong> · Systematic curriculum instruction and physical modeling",
+          cv4: "<strong>Yanshan University</strong> · B.S. in Applied Physics",
+          t1_k: "Electronic Structure & Magnetism",
+          t1_v: "<code>ORCA 6.1.1</code>, <code>Gaussian 16</code>, <code>Psi4 1.9.1</code>, <code>Multiwfn</code>, <code>xTB</code>, <code>ABCluster</code>, <code>SINGLE_ANISO / EPRNMR</code>",
+          t2_k: "Scientific Computing & HPC",
+          t2_v: "<code>Python</code>, <code>NumPy / SciPy / ASE / pymatgen</code>, <code>Linux / Slurm</code>",
+          t3_k: "Exploring & Language",
+          t3_v: "<code>PyCCE / QuTiP</code> (preliminary exploration); IELTS 6.0",
+          footer_copy: "© 2026 Changtian Qian · Department of Physics, Capital Normal University · Beijing"
+        }
+      };
+
+      let lang = "zh";
+      try {
+        const qs = new URLSearchParams(window.location.search);
+        const urlLang = qs.get("lang");
+        const saved = window.localStorage.getItem("cq_lang");
+        if (urlLang === "en" || urlLang === "zh") lang = urlLang;
+        else if (saved === "en" || saved === "zh") lang = saved;
+      } catch (_) {}
+
+      function applyLang(next) {
+        lang = next;
+        document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+        const dict = I18N[lang];
+        document.title = dict.page_title;
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const k = el.getAttribute("data-i18n");
+          if (dict[k] !== undefined) el.textContent = dict[k];
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+          const k = el.getAttribute("data-i18n-html");
+          if (dict[k] !== undefined) el.innerHTML = dict[k];
+        });
+        document.getElementById("langToggle").textContent = lang === "zh" ? "EN" : "中文";
+        try { window.localStorage.setItem("cq_lang", lang); } catch (_) {}
       }
-    };
 
-    const ARCH_DATA = {
-      qc: {
-        zh: {
-          banner: "QuantumChem AI v0.2.0 生产流水线（6 大插件注册表 + Pydantic v2 契约）",
-          stages: [
-            {
-              step: "STAGE 01 · PLANNER",
-              name: "意图解析与参数校验",
-              sub: "pydantic-ai · 50/50 双语",
-              desc: "通过 pydantic-ai 将自然语言科研意图与确定性规则编译解耦。通配符元素、自旋宇称违规或原子重叠在作业提交前即被 Pydantic 与物理校验器拦截。",
-              chips: ["planner_system", "ResearchRequest", "Pydantic v2"],
-              kv: [["中英规划准确率", "50/50 · 50/50"], ["对抗违规拦截", "30 / 30 (100%)"]]
-            },
-            {
-              step: "STAGE 02 · RULE ENGINE",
-              name: "YAML 规则 + AST 门禁",
-              sub: "4 规则表 · 0/83 硬编码",
-              desc: "依据周期表物理属性（Z、价壳层、电子奇偶性、核数）编写 4 份可审计 YAML 规则，配合 AST 静态门禁保证 src/ 83 个 Python 文件零元素符号硬编码，并通过 BSE 自动校验基组覆盖。",
-              chips: ["charges.yaml", "multiplicity.yaml", "theory_level.yaml", "AST Gate"],
-              kv: [["AST 硬编码违规", "0 / 83 文件"], ["BSE 元素覆盖", "86/86 · 17 预警"]]
-            },
-            {
-              step: "STAGE 03 · STATE MACHINE",
-              name: "SQLite 幂等状态机",
-              sub: "S0–S7 · 断点续跑审计",
-              desc: "全流程由 SQLite JobStore 驱动，每次规则派生均写入 (key, value, reason, source_rule, overridden) 审计日志，断网或重启后零重复提交续跑。",
-              chips: ["JobStore (SQLModel)", "S0–S7 FSM", "Audit Log"],
-              kv: [["SQLite 完成记录", "223 / 224"], ["人工卡死", "0"]]
-            },
-            {
-              step: "STAGE 04 · PLUGINS",
-              name: "Program + Runner 解耦",
-              sub: "G16 / ORCA / BSD-3 Psi4",
-              desc: "将求解器定义（QCProgram）与执行环境（JobRunner）解耦，统一 write_input / parse_output 契约。既跑生产 Slurm G16/ORCA 6.1.1，也支持开源 BSD-3 Psi4 + Local/Mock 离线单测。",
-              chips: ["GaussianProgram", "OrcaProgram", "Psi4Program", "MockRunner"],
-              kv: [["ORCA vs G16", "0.00162 eV/atom"], ["Psi4 vs G16", "0.00014 eV/atom"]]
-            },
-            {
-              step: "STAGE 05 · RECOVERY",
-              name: "自主容错与不变量去重",
-              sub: "29 次自愈 · 5.03× 加速",
-              desc: "融合 Custodian 与三后端自愈阶梯（SCF 升级、虚频微扰、无损尾块恢复）及距离特征谱 + Hoffman–Wielandt 去重；面对真实鞍点异常（ID 948）执行 max_errors=3 安全熔断。",
-              chips: ["Custodian", "cluster_rmsd", "Fail-Safe Escalation"],
-              kv: [["管线完成率", "168 / 169 (99.41%)"], ["误合并审计", "0 / 95"]]
-            },
-            {
-              step: "STAGE 06 · GROUNDING",
-              name: "单位感知数值防幻觉",
-              sub: "verify_grounded_numbers",
-              desc: "在解读层挂载 @agent.output_validator，递归绑定原始 JSON 数据并计算键名感知的单位等价集（Ha↔eV↔kcal/mol↔kJ/mol），任何无源数值直接阻断或触发重试。",
-              chips: ["analyst_system", "output_validator", "Unit-Aware"],
-              kv: [["等价报告放行", "40 / 40"], ["幻觉数字阻断", "40 / 40"]]
-            }
-          ]
-        },
-        en: {
-          banner: "QuantumChem AI v0.2.0 Production Pipeline (6 Plugin Registries + Pydantic v2)",
-          stages: [
-            {
-              step: "STAGE 01 · PLANNER",
-              name: "Intent & Schema Validation",
-              sub: "pydantic-ai · 50/50 Bilingual",
-              desc: "Isolates natural-language planning from deterministic compilation via pydantic-ai. Wildcard elements, spin-parity violations, and atomic overlaps are rejected before submission.",
-              chips: ["planner_system", "ResearchRequest", "Pydantic v2"],
-              kv: [["Bilingual Accuracy", "50/50 · 50/50"], ["Adversarial Reject", "30 / 30 (100%)"]]
-            },
-            {
-              step: "STAGE 02 · RULE ENGINE",
-              name: "YAML Rules + AST Gate",
-              sub: "4 Rule Tables · 0/83 Hardcode",
-              desc: "Derives protocol choices from periodic-table properties in 4 auditable YAML files, backed by an AST static gate enforcing zero element-symbol branches across 83 Python files plus BSE basis verification.",
-              chips: ["charges.yaml", "multiplicity.yaml", "theory_level.yaml", "AST Gate"],
-              kv: [["AST Violations", "0 / 83 files"], ["BSE Coverage", "86/86 · 17 warn"]]
-            },
-            {
-              step: "STAGE 03 · STATE MACHINE",
-              name: "SQLite Idempotent FSM",
-              sub: "S0–S7 · Resumable Audit",
-              desc: "Drives S0–S7 stages through an idempotent SQLite JobStore, logging every rule decision with provenance so interrupted runs resume cleanly without duplicate submissions.",
-              chips: ["JobStore (SQLModel)", "S0–S7 FSM", "Audit Log"],
-              kv: [["DB Records Done", "223 / 224"], ["Manual Stalls", "0"]]
-            },
-            {
-              step: "STAGE 04 · PLUGINS",
-              name: "Program + Runner Plugins",
-              sub: "G16 / ORCA / BSD-3 Psi4",
-              desc: "Separates physics definitions (QCProgram) from execution backends (JobRunner) via a unified I/O contract—supporting production Slurm G16/ORCA alongside license-free BSD-3 Psi4 and MockRunner CI.",
-              chips: ["GaussianProgram", "OrcaProgram", "Psi4Program", "MockRunner"],
-              kv: [["ORCA vs G16", "0.00162 eV/atom"], ["Psi4 vs G16", "0.00014 eV/atom"]]
-            },
-            {
-              step: "STAGE 05 · RECOVERY",
-              name: "Auto-Recovery & Dedup",
-              sub: "29 Recoveries · 5.03× Speedup",
-              desc: "Combines Custodian recovery ladders with 3-stage invariant geometry deduplication (distance eigenspectra + Hoffman–Wielandt fallback), cleanly halting genuine physical saddle points (fail-safe).",
-              chips: ["Custodian", "cluster_rmsd", "Fail-Safe Escalation"],
-              kv: [["Job Completion", "168 / 169 (99.41%)"], ["False Merges", "0 / 95"]]
-            },
-            {
-              step: "STAGE 06 · GROUNDING",
-              name: "Unit-Aware Grounding",
-              sub: "verify_grounded_numbers",
-              desc: "Attaches @agent.output_validator to recursively verify every number in LLM summaries against structured JSON sources with unit-conversion equivalence (Ha/eV/kcal/kJ), blocking hallucinated values.",
-              chips: ["analyst_system", "output_validator", "Unit-Aware"],
-              kv: [["Valid Pass", "40 / 40"], ["Hallucination Block", "40 / 40"]]
-            }
-          ]
-        }
-      },
-      exp: {
-        zh: {
-          banner: "可迁移模式：自动化量子测量外环（硬件微秒快环留在 FPGA/AWG，Python 负责秒–分级安全编排）",
-          stages: [
-            {
-              step: "STAGE 01 · INTENT",
-              name: "实验协议与安全预检",
-              sub: "自然语言 → 强类型 Recipe",
-              desc: "将测量意图（如 50 mK 下自动扫稳定图、Rabi、CPMG-32）编译为强类型测量协议，在下发硬件前拦截超栅压、超磁场爬升速率或占空比越界参数。",
-              chips: ["MeasureRequest", "PulsePlan", "SafeBoundsCheck"],
-              kv: [["核心保障", "0 越界参数下发"], ["复用组件", "pydantic-ai + 校验器"]]
-            },
-            {
-              step: "STAGE 02 · SAFETY YAML",
-              name: "器件安全上限规则表",
-              sub: "栅压 / 磁场 / 功率声明式表",
-              desc: "把不同器件（Ge/Si 或 InAs/InSb 量子点）的栅压窗口、最大步进与温控门限沉淀为版本化 YAML，配合静态门禁消除散落在脚本里的经验魔数。",
-              chips: ["gate_limits.yaml", "field_ramp.yaml", "AST Gate"],
-              kv: [["切换新样品", "只改 YAML 不改核心"], ["可审计性", "Git 版本留痕"]]
-            },
-            {
-              step: "STAGE 03 · SWEEP FSM",
-              name: "跨夜测量断点状态机",
-              sub: "调谐 → 表征 → 归档",
-              desc: "以 SQLite 状态机编排长达数小时的自动调谐与表征序列，仪器通信波动或温漂时精确保存检查点并记录元数据哈希，恢复后断点续测。",
-              chips: ["SweepStore (SQLite)", "Checkpoint", "Metadata Hash"],
-              kv: [["跨夜无人值守", "支持断点续测"], ["实验可复现", "全参数溯源"]]
-            },
-            {
-              step: "STAGE 04 · DRIVERS",
-              name: "仪器驱动与 Mock 解耦",
-              sub: "HDAWG / Keithley / 制冷机",
-              desc: "复用 Program / Runner 契约：真实机台接入 HDAWG、Keithley、矢量磁体电源（或 QCoDeS 封装），无硬件时切回 MockRunner + 历史数据回放完成离线 CI 测试。",
-              chips: ["InstrumentPlugin", "QCoDeS Adapter", "MockRunner CI"],
-              kv: [["实时快环", "保留在 FPGA/AWG"], ["离线测试", "零机时跑通逻辑"]]
-            },
-            {
-              step: "STAGE 05 · RECOVERY",
-              name: "漂移自恢复与熔断",
-              sub: "电荷跳变重定标 / 告警挂起",
-              desc: "借鉴 Custodian 阶梯重试机制：轻度电荷跳变时自动微调补偿栅压并重测；遇到饱和或拟合失真则 fail-safe 挂起并推送告警，防止脏数据污染后续队列。",
-              chips: ["DriftHandler", "Retry Ladder", "Fail-Safe Alert"],
-              kv: [["容错原则", "宁可暂停不污染"], ["异常追踪", "结构化日志"]]
-            },
-            {
-              step: "STAGE 06 · FIT GUARD",
-              name: "拟合报告数值防幻觉",
-              sub: "T₁ / T₂ / g / F_gate 溯源",
-              desc: "自动汇总稳定图与 T₁/T₂/RB 拟合结果时，output_validator 强制核对原始 HDF5/JSON 拟合数组与单位换算（µs↔ms、MHz↔GHz），禁止大模型捏造误差棒或保真度。",
-              chips: ["fit_validator", "µs↔ms / MHz↔GHz", "HDF5 Provenance"],
-              kv: [["数值可信度", "100% 绑定原始拟合"], ["防幻觉机制", "键名+容差强校验"]]
-            }
-          ]
-        },
-        en: {
-          banner: "Portable Pattern: Outer-Loop Automated Quantum Measurement (Real-Time Loop on FPGA/AWG, Safe Orchestration in Python)",
-          stages: [
-            {
-              step: "STAGE 01 · INTENT",
-              name: "Typed Experiment Recipes",
-              sub: "Intent → Safe Pulse Plan",
-              desc: "Compiles high-level measurement requests (charge stability maps, Rabi, CPMG-32) into typed schemas, rejecting unsafe gate voltages, ramp rates, or duty cycles before hardware dispatch.",
-              chips: ["MeasureRequest", "PulsePlan", "SafeBoundsCheck"],
-              kv: [["Safety Goal", "0 Out-of-Bound Writes"], ["Reused Core", "pydantic-ai + Guards"]]
-            },
-            {
-              step: "STAGE 02 · SAFETY YAML",
-              name: "Declarative Device Bounds",
-              sub: "Gate / Field / Power YAML",
-              desc: "Stores device-specific voltage limits, step caps, and cryostat thresholds in Git-versioned YAML tables with static checks preventing scattered magic numbers.",
-              chips: ["gate_limits.yaml", "field_ramp.yaml", "AST Gate"],
-              kv: [["New Device", "YAML Only"], ["Auditability", "Git-Tracked Rules"]]
-            },
-            {
-              step: "STAGE 03 · SWEEP FSM",
-              name: "Resumable Sweep FSM",
-              sub: "Tune → Measure → Archive",
-              desc: "Orchestrates overnight tuning and characterization sweeps with SQLite checkpoints and metadata hashes so communication glitches resume cleanly without data loss.",
-              chips: ["SweepStore (SQLite)", "Checkpoint", "Metadata Hash"],
-              kv: [["Overnight Runs", "Resumable"], ["Provenance", "Full Audit Trail"]]
-            },
-            {
-              step: "STAGE 04 · DRIVERS",
-              name: "Instrument + Mock Plugins",
-              sub: "HDAWG / Keithley / Cryostat",
-              desc: "Applies Program/Runner decoupling to instrument drivers (QCoDeS / HDAWG / Keithley) while enabling zero-hardware offline CI testing via MockRunner and recorded trace playback.",
-              chips: ["InstrumentPlugin", "QCoDeS Adapter", "MockRunner CI"],
-              kv: [["Fast Loop", "Stays on FPGA/AWG"], ["Offline Testing", "Zero Cryo Time"]]
-            },
-            {
-              step: "STAGE 05 · RECOVERY",
-              name: "Drift Recovery & Fail-Safe",
-              sub: "Auto-Retune / Safe Halt",
-              desc: "Applies tiered Custodian-style retry ladders to mild charge jumps while triggering fail-safe halts and alerts when signals saturate or fits fail.",
-              chips: ["DriftHandler", "Retry Ladder", "Fail-Safe Alert"],
-              kv: [["Policy", "Halt Over Corrupt"], ["Diagnostics", "Structured Logs"]]
-            },
-            {
-              step: "STAGE 06 · FIT GUARD",
-              name: "Fit-Report Grounding",
-              sub: "T₁ / T₂ / g / Fidelity Lock",
-              desc: "Verifies every number in automated daily logs and fit summaries against source HDF5/JSON fit arrays with unit conversion equivalence (µs↔ms, MHz↔GHz), blocking hallucinated error bars.",
-              chips: ["fit_validator", "µs↔ms / MHz↔GHz", "HDF5 Provenance"],
-              kv: [["Trust Model", "100% Source-Bound"], ["Verification", "Key + Tol Checks"]]
-            }
-          ]
-        }
-      }
-    };
-
-    const NOTES = {
-      guardrails: {
-        zh: {
-          meta: "AI4S ENGINEERING · GUARDRAILS",
-          title: "为什么科研 Agent 必须“零幻觉、零硬编码”：从 QuantumChem AI 到自动化测控的工程护栏",
-          html: `
-            <p>把大语言模型接入物理计算或实验室测控时，研究者最常担心两件事：第一，模型会不会编造一个看似合理的能量、保真度或误差棒？第二，代码里一旦堆满针对某几个体系写死的 <code>if/else</code>，换一个样品或器件就全崩？</p>
-            <h4>1. 把物理约束从 Prompt 挪进确定性代码层</h4>
-            <p>在 <code>QuantumChem AI v0.2.0</code> 中，LLM 只承担两项非决定性任务：把自然语言整理成 <code>Pydantic v2</code> 强类型请求，以及基于已校验 JSON 做文字总结。电荷、自旋多重度、理论层级与基组选择全部由 4 份声明式 YAML 规则文件派生，并用 AST 静态测试持续扫描 <code>src/</code> 全部 83 个 Python 文件，确保 0 处元素符号硬编码。</p>
-            <h4>2. 单位换算感知的数值溯源（verify_grounded_numbers）</h4>
-            <p>科研文本里常出现合法的单位换算（例如 JSON 里存的是 Hartree，报告里写成 eV 或 kcal/mol）。直接做字符串精确匹配会误杀正常换算，放任不管又会漏掉幻觉。因此校验器会按字段语义自动展开单位等价集合，再剥离化学式下标（如 <code>Al12Cu</code>）做容差比对——实测 40/40 单位换算报告正常放行、40/40 刻意篡改数字全部拦截。</p>
-            <h4>3. 向自动化量子测量迁移时的“快慢环边界”</h4>
-            <p>集群计算是分钟–小时级批处理，而量子比特控制涉及微秒–毫秒级硬件触发。因此迁移到自动化测控时，绝不能用 Python 轮询替代实时反馈：<strong>微秒级波形下发与实时判定必须留在 FPGA / HDAWG 快环</strong>，而 YAML 安全上限表、SQLite 断点续跑状态机、<code>MockRunner</code> 离线 CI 与拟合防幻觉校验正好构成可靠的<strong>秒–分级外环编排层</strong>。</p>
-          `
-        },
-        en: {
-          meta: "AI4S ENGINEERING · GUARDRAILS",
-          title: "Why Scientific Agents Must Enforce Zero-Hallucination & Zero-Hardcoding Guardrails",
-          html: `
-            <p>When researchers connect LLMs to physics simulations or laboratory instruments, two risks dominate: fabricated numbers in summaries and brittle element- or device-specific <code>if/else</code> hacks that break on the next system.</p>
-            <h4>1. Move Physics &amp; Safety Bounds Out of Prompts</h4>
-            <p>In <code>QuantumChem AI v0.2.0</code>, the LLM is restricted to typed intent parsing (<code>Pydantic v2</code>) and grounded summarization. Charge, spin multiplicity, and theory-level compilation live in four declarative YAML files guarded by an AST check enforcing 0 element-symbol branches across 83 Python files.</p>
-            <h4>2. Unit-Aware Numerical Grounding (verify_grounded_numbers)</h4>
-            <p>Exact string matching breaks on legitimate unit conversions (e.g., Hartree to eV or kcal/mol). Our validator recursively collects numeric leaves from structured JSON, generates key-aware unit-equivalence sets, strips chemical formula subscripts (such as <code>Al12Cu</code>), and checks tolerances—passing 40/40 valid unit-converted reports while blocking 40/40 adversarial fabrications.</p>
-            <h4>3. Respecting the Fast/Slow Loop Boundary in Quantum Measurement</h4>
-            <p>Unlike batch HPC jobs, qubit feedback runs on microsecond timescales. Porting this pattern to automated quantum measurement keeps real-time waveform generation on <strong>FPGA / HDAWG fast loops</strong>, while reusing the YAML safety tables, resumable SQLite FSM, <code>MockRunner</code> offline CI, and fit-report grounding as the <strong>seconds-to-minutes outer orchestration layer</strong>.</p>
-          `
-        }
-      },
-      "spin-sim": {
-        zh: {
-          meta: "OPEN QUANTUM SYSTEMS · SPIN DYNAMICS",
-          title: "开放量子系统自旋仿真笔记：g-张量提取、PyCCE 动力学解耦与 QuTiP 保真度",
-          html: `
-            <p>在强自旋–轨道耦合体系中，将第一性原理电子结构“翻译”为量子信息可用的有效自旋哈密顿量与开放量子系统动力学，需要跨过三个数值关口：</p>
-            <h4>1. 全电子相对论参数提取、绘景变换与对称选律</h4>
-            <p>对于含重元素体系，标量相对论与全电子 <code>DKH2 / DLU-X2C (PictureChange 2)</code> 对 <em>g</em>-张量、超精细耦合 <code>A</code> 与核电四极张量 <code>EFG</code> 至关重要。我们在 <code>Yb@Au5</code> 中用无 4f 对照 <code>Ba@Au5</code> 交叉验证 <code>g_iso</code>（1.9306 vs 1.9308 @ x2c-QZVPall），证实全绘景变换对 <code>|A_iso|</code> 存在 20%–35% 修正、QZ 基组对 EFG 存在 22%–37% 修正；同时在自旋–声子导数中严格区分 <code>σ_h</code> 对称禁戒的面外 <code>A″</code> 模（仅余网格底噪）与对称允许的面内 <code>A₁</code> 模（<code>|∂g/∂Q| = 0.048–0.123 Å⁻¹</code>）。</p>
-            <h4>2. PyCCE 千核自旋浴 CPMG 拟合中的数值细节</h4>
-            <p>在 350 mT、1,806–1,943 个核自旋浴的 <code>PyCCE</code>（CCE-2/3）仿真中，CPMG 序列将 THF 构型 <em>T</em><sub>2</sub> 从 34.90 µs 延寿至 2.71 ms（<em>N</em>=128，内部拟合 <em>n</em>=0.80；气相构型达 2.84 ms），而引入含质子抗衡离子 <code>NBu4+</code> 后退相干时间骤降一个量级。值得特别注意的是：若在特定脉冲间隔下衰减曲线出现核自旋调制，固定边界拉伸指数 <code>exp[-(t/T2)^n]</code> 的拟合参数 <em>n</em> 可能触及下界（如气相 <em>N</em>=16 与 <em>N</em>=128 均触及 0.30）引发局部 <em>T</em><sub>2</sub> 波动——因此必须同步监控原始相干包络 <em>L</em>(<em>t</em>) 并交叉比对无边界碰撞构型，而非盲信单一拟合标量。</p>
-            <h4>3. 氧化还原 EFG 重排泄漏与 QuTiP 绝热控制</h4>
-            <p>利用 <code>QuTiP</code> Lindblad 主方程模拟 4 K 核自旋存储时，超快 20 ps 光学切换因电四极主轴重排在 <code>197Au</code> 通道引入 39.0% 态泄漏；改用 50 ns 绝热栅极后泄漏降至 0，<code>173Yb</code> 通道在 1 ms 存储后保真度仍保持 0.9900。这一框架与 2,048 维 <code>ZEFOZ</code> 钟点搜索结合，可自然扩展至半导体量子点中的 1/f 电荷噪声与含噪动力学解耦仿真。</p>
-          `
-        },
-        en: {
-          meta: "OPEN QUANTUM SYSTEMS · SPIN DYNAMICS",
-          title: "Notes on Open-Quantum-System Spin Simulation: g-Tensors, PyCCE CPMG & QuTiP Fidelity",
-          html: `
-            <p>Translating ab initio electronic structure in strong-SOC systems into actionable spin-qubit control and decoherence metrics requires care across three numerical interfaces:</p>
-            <h4>1. All-Electron Relativistic Parameters, Picture-Change &amp; Symmetry Selection</h4>
-            <p>All-electron <code>DKH2 / DLU-X2C (PictureChange 2)</code> calculations are essential for reliable <em>g</em>-tensors, hyperfine couplings <code>A</code>, and nuclear quadrupole tensors <code>EFG</code>. Benchmarking <code>Yb@Au5</code> against 4f-free <code>Ba@Au5</code> (<code>g_iso</code> 1.9306 vs. 1.9308 at x2c-QZVPall) directly confirms 4f silence, while full PictureChange-2 shifts <code>|A_iso|</code> by 20%–35% and QZ upgrades shift EFG by 22%–37%. For spin–phonon slopes, separating <code>σ_h</code>-forbidden out-of-plane <code>A″</code> modes (grid floor) from symmetry-allowed in-plane <code>A₁</code> modes (<code>|∂g/∂Q| = 0.048–0.123 Å⁻¹</code>) prevents spurious conclusions.</p>
-            <h4>2. Numerical Caveats in PyCCE CPMG Stretched-Exponential Fits</h4>
-            <p>Across 1,806–1,943 bath spins at 350 mT, <code>PyCCE</code> (CCE-2/3) CPMG extends THF-solvated <em>T</em><sub>2</sub> from 34.90 µs to 2.71 ms at <em>N</em>=128 (clean interior fit <em>n</em> = 0.80; gas phase reaches 2.84 ms), whereas adding proton-rich <code>NBu4+</code> counterions degrades <em>T</em><sub>2</sub> by an order of magnitude. When nuclear modulation appears, bounded stretched-exponential fits <code>exp[-(t/T₂)^n]</code> can hit the lower bound (<em>n</em> = 0.30 at both <em>N</em>=16 and <em>N</em>=128 in gas phase), making raw coherence-envelope inspection and cross-configuration checks essential alongside scalar <em>T</em><sub>2</sub> extraction.</p>
-            <h4>3. QuTiP Adiabatic Suppression of EFG-Realignment Leakage</h4>
-            <p>In 4 K <code>QuTiP</code> Lindblad simulations, ultrafast 20 ps optical switching incurs 39.0% quadrupole-realignment leakage on <code>197Au</code>, while a 50 ns adiabatic ramp eliminates leakage and preserves <code>F = 0.9900</code> at 1 ms on <code>173Yb</code>. Paired with 2,048-dim <code>ZEFOZ</code> searches, the same numerical machinery extends readily to semiclassical 1/f charge-noise and noisy-DD modeling in semiconductor quantum dots.</p>
-          `
-        }
-      }
-    };
-
-    let lang = "zh";
-    let archMode = "qc";
-    let selectedStage = 0;
-    let activeNoteId = null;
-    let lastTriggerEl = null;
-
-    try {
-      const qs = new URLSearchParams(window.location.search);
-      const urlLang = qs.get("lang");
-      const saved = window.localStorage.getItem("cq_lang");
-      if (urlLang === "en" || urlLang === "zh") lang = urlLang;
-      else if (saved === "en" || saved === "zh") lang = saved;
-    } catch (_) {}
-
-    function renderArch() {
-      const cfg = ARCH_DATA[archMode][lang];
-      document.getElementById("archBanner").textContent = cfg.banner;
-      const grid = document.getElementById("stageGrid");
-      grid.innerHTML = "";
-      cfg.stages.forEach((st, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "stage-btn" + (idx === selectedStage ? " selected" : "") + (archMode === "exp" ? " teal-mode" : "");
-        btn.innerHTML =
-          `<span class="stage-num">${st.step}</span>` +
-          `<span class="stage-name">${st.name}</span>` +
-          `<span class="stage-sub">${st.sub}</span>`;
-        btn.addEventListener("click", () => {
-          selectedStage = idx;
-          renderArch();
-        });
-        grid.appendChild(btn);
+      document.getElementById("langToggle").addEventListener("click", () => {
+        applyLang(lang === "zh" ? "en" : "zh");
       });
 
-      const cur = cfg.stages[selectedStage];
-      const stepEl = document.getElementById("inspStep");
-      stepEl.textContent = cur.step;
-      stepEl.style.color = archMode === "exp" ? "var(--teal)" : "var(--cobalt)";
-      document.getElementById("inspTitle").textContent = cur.name;
-      document.getElementById("inspDesc").textContent = cur.desc;
-      document.getElementById("inspChips").innerHTML = cur.chips
-        .map((c, i) => `<span class="chip ${i === 0 ? (archMode === "exp" ? "teal" : "cobalt") : ""}">${c}</span>`)
-        .join("");
-      document.getElementById("inspKv").innerHTML = cur.kv
-        .map(([k, v]) => `<div class="kv-box"><div class="kv-k">${k}</div><div class="kv-v">${v}</div></div>`)
-        .join("");
-    }
-
-    function renderModal(noteId) {
-      const note = NOTES[noteId] && NOTES[noteId][lang];
-      if (!note) return;
-      document.getElementById("modalMeta").textContent = note.meta;
-      document.getElementById("modalTitle").textContent = note.title;
-      document.getElementById("modalBody").innerHTML = note.html;
-    }
-
-    function applyLang(nextLang) {
-      lang = nextLang;
-      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-      const dict = I18N[lang];
-      document.title = dict.page_title;
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const k = el.getAttribute("data-i18n");
-        if (dict[k] !== undefined) el.textContent = dict[k];
-      });
-      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
-        const k = el.getAttribute("data-i18n-html");
-        if (dict[k] !== undefined) el.innerHTML = dict[k];
-      });
-      document.getElementById("langToggle").textContent = lang === "zh" ? "EN" : "中文";
-      renderArch();
-      if (activeNoteId) renderModal(activeNoteId);
-      try { window.localStorage.setItem("cq_lang", lang); } catch (_) {}
-    }
-
-    document.getElementById("langToggle").addEventListener("click", () => {
-      applyLang(lang === "zh" ? "en" : "zh");
-    });
-
-    document.querySelectorAll("[data-arch-mode]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        archMode = btn.getAttribute("data-arch-mode");
-        document.querySelectorAll("[data-arch-mode]").forEach((b) => {
-          const isCur = b === btn;
-          b.classList.toggle("active", isCur);
-          b.classList.toggle("teal", isCur && archMode === "exp");
-          b.setAttribute("aria-selected", String(isCur));
-        });
-        renderArch();
-      });
-    });
-
-    document.querySelectorAll("[data-pub-filter]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const filter = btn.getAttribute("data-pub-filter");
-        document.querySelectorAll("[data-pub-filter]").forEach((b) => {
-          const isCur = b === btn;
-          b.classList.toggle("active", isCur);
-          b.setAttribute("aria-selected", String(isCur));
-        });
-        document.querySelectorAll("#pubList .pub-card").forEach((card) => {
-          const match = filter === "all" || card.getAttribute("data-cat") === filter;
-          card.classList.toggle("hidden", !match);
-        });
-      });
-    });
-
-    const noteModal = document.getElementById("noteModal");
-    function openModal(noteId, triggerEl) {
-      activeNoteId = noteId;
-      lastTriggerEl = triggerEl || null;
-      renderModal(noteId);
-      noteModal.classList.add("open");
-      document.body.style.overflow = "hidden";
-      document.getElementById("modalClose").focus();
-    }
-    function closeModal() {
-      activeNoteId = null;
-      noteModal.classList.remove("open");
-      document.body.style.overflow = "";
-      if (lastTriggerEl) lastTriggerEl.focus();
-    }
-    document.querySelectorAll(".note-open-btn").forEach((btn) => {
-      btn.addEventListener("click", () => openModal(btn.getAttribute("data-note"), btn));
-    });
-    document.getElementById("modalClose").addEventListener("click", closeModal);
-    noteModal.addEventListener("click", (e) => {
-      if (e.target === noteModal) closeModal();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && activeNoteId) closeModal();
-    });
-
-    applyLang(lang);
-  })();
+      applyLang(lang);
+    })();
   </script>
 </body>
 </html>
